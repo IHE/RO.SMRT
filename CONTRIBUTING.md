@@ -125,18 +125,18 @@ The issue or pull request should make clear:
 Use the following format:
 
 ```text
-<category>/<short-description>
+<category>-<short-description>
 ```
 
 ### 5.1 IHE-RO branch categories
 
-- `feature/` for new IG functionality, transactions, profiles, or substantial capabilities
-- `fix/` for defects in narrative, artifacts, terminology, examples, or build configuration
-- `docs/` for documentation-only changes, including `README.md` and `CONTRIBUTING.md`
-- `refactor/` for restructuring without an intended semantic or functional change
-- `chore/` for repository maintenance, tooling, dependencies, or publication infrastructure
-- `cp/` for work implementing an IHE Change Proposal
-- `training/` for educational content, tutorials, workshops, or hands-on exercises
+- `feature-` for new IG functionality, transactions, profiles, or substantial capabilities
+- `fix-` for defects in narrative, artifacts, terminology, examples, or build configuration
+- `docs-` for documentation-only changes, including `README.md` and `CONTRIBUTING.md`
+- `refactor-` for restructuring without an intended semantic or functional change
+- `chore-` for repository maintenance, tooling, dependencies, or publication infrastructure
+- `cp-` for work implementing an IHE Change Proposal
+- `training-` for educational content, tutorials, workshops, or hands-on exercises
 
 ### 5.2 Naming rules
 
@@ -150,13 +150,13 @@ Use the following format:
 Examples:
 
 ```text
-feature/add-plan-approval-notification
-fix/123-servicerequest-cardinality
-docs/update-contribution-guidelines
-refactor/split-transaction-pages
-chore/update-publisher
-cp/042-treatment-session
-training/fhir-profile-exercise
+feature-add-plan-approval-notification
+fix-123-servicerequest-cardinality
+docs-update-contribution-guidelines
+refactor-split-transaction-pages
+chore-update-publisher
+cp-042-treatment-session
+training-fhir-profile-exercise
 ```
 
 ## 6. File naming conventions
