@@ -28,7 +28,7 @@ Contributors should have:
 - Visual Studio Code or another text editor
 - A Java runtime supported by the current IG Publisher
 - SUSHI
-- The repository's local IG build scripts
+- A locally managed IG Publisher, obtained from the [official releases](https://github.com/HL7/fhir-ig-publisher/releases)
 
 Authenticate GitHub CLI:
 
@@ -376,15 +376,14 @@ This preserves the principle:
 
 ## 9. Local validation and build
 
-Run the repository-provided scripts rather than manually assembling publisher commands. Depending on the repository, the typical sequence is:
+Obtain `publisher.jar` from the official IG Publisher releases and place it in `input-cache`. From the repository root, run:
 
 ```bash
-_updatePublisher.bat
 sushi .
-_genonce.bat
+java -jar input-cache/publisher.jar -ig .
 ```
 
-Use the corresponding shell scripts where provided on non-Windows systems.
+Alternatively, use locally managed IG Publisher scripts from a source you trust. Build scripts are not distributed in this repository.
 
 Before opening or updating a pull request:
 

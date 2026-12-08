@@ -1,5 +1,5 @@
 @startuml
-!theme ihe-ro from ./themes
+' !theme ihe-ro from ./themes
 
 skinparam svgDimensionStyle true
 hide footbox
