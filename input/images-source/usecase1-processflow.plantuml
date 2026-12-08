@@ -1,6 +1,6 @@
 @startuml
 ' Baseline SMRT Workflow
-!theme ihe-ro from ./themes
+' !theme ihe-ro from ./themes
 title SMRT Baseline Workflow
 hide footbox
 

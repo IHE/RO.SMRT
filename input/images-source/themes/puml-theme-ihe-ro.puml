@@ -62,7 +62,6 @@ agent {
 }
 
 sequenceDiagram {
-
   participant {
     BackgroundColor $IHE_PURPLE_10
     LineColor $IHE_PURPLE_80
@@ -92,10 +91,9 @@ sequenceDiagram {
   }
 
   arrow {
-    Color $IHE_PURPLE_80
     LineColor $IHE_PURPLE_80
     FontColor $GRAY_80
-    Thickness 2
+    LineThickness 2
   }
 
   group {
@@ -125,7 +123,6 @@ sequenceDiagram {
     LineThickness 1
     FontColor $IHE_PURPLE_60
   }
-
 }
 
 </style>
