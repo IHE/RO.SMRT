@@ -14,17 +14,21 @@ Description: "The SMRT ImagingStudy Profile defines expectations for the FHIR Im
 * identifier[StudyUID].type 1..1 MS
 * identifier[StudyUID].type = $DCM#110180 "Study Instance UID"
 * identifier[StudyUID].system 1..1 MS
+* identifier[StudyUID].system = "urn:dicom:uid"
 * identifier[StudyUID].value 1..1 MS
 * status 1..1 MS
 * modality MS
 * modality from $dicom-cid-33-Modality
+* endpoint MS
 * endpoint ^slicing.discriminator.type = #profile
 * endpoint ^slicing.discriminator.path = "$this"
 * endpoint ^slicing.rules = #open
-* endpoint contains dicomEndpoint 1..*
+* endpoint contains dicomEndpoint 1..* MS
 * endpoint[dicomEndpoint] only Reference(SMRTEndpoint)
+* endpoint[dicomEndpoint] ^type.aggregation = #bundled
 * subject 1..1 MS
-* subject only Reference(Patient)
+* subject only Reference(SMRTPatient)
+* subject ^type.aggregation = #bundled
 * series 0..* MS
   * uid MS
   * modality MS

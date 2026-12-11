@@ -182,151 +182,182 @@ moving treatment to another treatment device or TMS, is welcome.
 
 #### XX.4.1.3 Messaging Framework
 
-##### Introduction
+SMRT uses a lightweight FHIR messaging framework for notifications that have no suitable HL7 v2 or
+DICOM equivalent, such as reporting that planning or delivery artifacts are ready. The framework is
+adapted from the HL7 [Da Vinci Unsolicited Notifications](https://hl7.org/fhir/us/davinci-alerts/)
+implementation guide and follows a notify-pull pattern:
 
-This guide follows a simplified [FHIR messaging paradigm] for notifications employing both the FHIR Messaging Bundle and RESTful interaction using the [`$process-message`] operation for exchanging data.  Note that SMRT allows implementers to use only these FHIR messaging components in the same manner as a [FHIR RESTful operation] without having to fully implement the FHIR messaging framework.
+1. An event in the Sender, such as the completion of treatment planning, triggers a notification.
+2. The Sender pushes a FHIR message Bundle describing the event to the Receiver using the
+   [`$process-message`] operation.
+3. The Receiver processes the notification according to its event code and, where needed,
+   retrieves the referenced artifacts, such as DICOM objects, using the corresponding SMRT retrieve
+   transaction.
 
-The following framework documents how to use [FHIR messaging] to define the contents of the notification and how to "push" these unrequested notification messages using the `$process-message` operation directly to Receivers.  The transactions in Volume 2 show how to implement the notification scenarios using the framework.
+SMRT uses the FHIR message Bundle and the `$process-message` operation like any other FHIR RESTful
+operation, without implementing the complete [FHIR messaging] framework. A Receiver does not need to
+provide a FHIR server or to store the resources contained in a message.
 
-This project recognizes the existing FHIR (R2-R4) subscriptions framework as well as  revisions to the *Subscription* resource for FHIR R5 for event based subscriptions using *SubscriptionTopic* and *SubscriptionStatus* and *Bundles* of type `subscription-notification`.  It is anticipated that an equivalent subscription based notification paradigm can be implemented as an alternate to the messaging based approach documented here.  After FHIR R5 subscription resources are finalized and an implementation guide to enable the implementation of R5-style subscription in FHIR F4 is completed, a future version of this guide will add subscriptions as an alternative workflow.
-{:.stu-note}
+This section describes the structure that all SMRT notification messages share. Each SMRT transaction
+that uses this framework defines its specific message, including its event code and focus resources,
+by further constraining the base SMRT message profiles.
+
+##### Relationship to Da Vinci Unsolicited Notifications
+
+Da Vinci Unsolicited Notifications addresses notifications between organizations, such as hospitals,
+health plans, and intermediaries, that know little about each other. Its messages therefore carry
+extensive context, such as the responsible and authoring practitioners and organizations, and they
+can be forwarded through intermediaries. SMRT addresses system-to-system communication within a
+radiation oncology department, which leads to the following differences:
+
+- The ROIS and the TMS are configured to communicate with each other, and patient identity and
+  encounter information are already synchronized through Patient Identity Management [ITI-30] and
+  Patient Encounter Management [ITI-31]. Messages therefore carry only the context needed to identify
+  the patient and the event and to retrieve the referenced artifacts.
+- Notifications are sent directly from the Sender to the Receiver; intermediaries and message
+  forwarding are not used.
+- Human participants, such as the person who approved a treatment plan, are recorded in the focus
+  resources, for example in `Provenance.agent`, rather than in `MessageHeader.author` or
+  `MessageHeader.responsible`.
+- Additional data are retrieved through SMRT retrieve transactions, such as the DICOM retrieval of
+  planning artifacts, rather than through FHIR RESTful searches.
+- SMRT is an international profile and does not depend on US Core or other realm-specific profiles.
 
 ##### Preconditions and Assumptions
 
-<div class="row">
-<div class="col-sm-6" markdown="1" style="background-color: Lightcyan;">
-**Preconditions**
+- An event in the Sender triggers the notification.
+- Each notification concerns a single patient.
+- The patient is known to both the Sender and the Receiver through Patient Identity Management
+  [ITI-30].
+- The Sender knows the Receiver's `$process-message` endpoint by configuration, as described below.
+- System-level trust and secure transport are established between the actors (see Section XX.5).
 
-- There is an event or request that drives the generation of the Notification.
-- A Notification will be generated for each patient separately.
-  - The event can be for one or more patients.
-- The Sender has access to the Receiver FHIR endpoints.
-  - Typically the discovery and management of this is an 'out-of-band' process
-- System level trust exists between the actors (refer to the [Privacy, Safety, and Security] Page for additional guidance).
-  - Clients have been authorized by the servers.
-- A secure information transport mechanism exists between the actors (refer to the [Privacy, Safety, and Security] Page for additional guidance).
+##### Endpoint Configuration
 
-----
+SMRT notifications are unsolicited: the Receiver does not subscribe to notifications at run time.
+Instead, each Sender is configured with the `$process-message` endpoint of each Receiver and with the
+notification events it sends to that Receiver. This corresponds to:
 
+- Da Vinci Unsolicited Notifications, which assumes that the Sender has access to the Receiver's
+  endpoint and that endpoint discovery and management are an out-of-band process;
+- FHIR messaging, which considers the mapping of logical source and destination applications to
+  network addresses to be outside its scope; and
+- the HL7 v2 messaging used by [ITI-30], [ITI-31], and [RAD-48], where the initiating application
+  opens a connection to a receiving application whose network address is configured, and the sending
+  and receiving applications are identified in MSH-3 to MSH-6.
+
+In each message, `MessageHeader.source.endpoint` identifies the Sender and
+`MessageHeader.destination.endpoint` identifies the Receiver.
+
+<div markdown="1" class="stu-note">
+FHIR subscriptions, including the topic-based subscriptions available for FHIR R4 through the
+[Subscriptions R5 Backport](http://hl7.org/fhir/uv/subscriptions-backport/) implementation guide, are
+not used. They let a Receiver register for notifications at run time, which is not needed when the
+communicating systems are known by configuration. A future version could add subscriptions as an
+alternative if dynamic registration becomes necessary.
 </div>
-<div class="col-sm-6" markdown = "1" style="background-color: WhiteSmoke;">
-**Assumptions**
 
----
+##### SMRT Notification Message
 
-- Based on FHIR R4 and US Core R4 profiles where applicable.
-- The Sender shall provide structured data whenever possible.
-- Notifications are transacted to the `$process-message` operation endpoint.
-- The SMRT Notification Message Bundle Profile is the FHIR object that is exchanged for all notification transactions.
+Every SMRT notification is a [FHIR message Bundle] (`Bundle.type` = `message`) whose first entry is a
+[MessageHeader]. Figure XX.4.1.3-1 shows the general structure.
 
----
-
-</div>
-
-</div>
-<br/>
-
-##### The SMRT Notification Message Bundle
-
-For every notification, the object that is exchanged is a [FHIR message Bundle]. It consists of a Bundle identified by the type "message", with the first resource in the bundle being a [MessageHeader] resource. The MessageHeader resource has a code - the message event - that identifies the reason for the notification. The Receiver may use this event code to determine how to process the Notification.  The MessageHeader also carries additional notification metadata. The other resources in the bundle depend on the notification scenario and form a network through their relationships with each other - either through a direct reference to another resource or through a chain of intermediate references.
-
-###### The SMRT Notification Message Event Code
-
-The message event codes identify the purpose for the notification.  For this framework a set of concepts describing the purpose of the SMRT notification has been created.
-
-<!-- {% include list-simple-codesystems.xhtml %} -->
-
-###### What is in the Message Bundle
-
-The message bundle **SHALL** include the MessageHeader resource and the resources referenced by `MessageHeader.focus` element. It **SHOULD** include all resources needed for the Receiver to be able to process the message as expected by the the message event *provided that all included resources have a traversal path following Reference or canonical links either to or from the MessageHeader*.
-<!--See the [Admit/Discharge/Transfer Use Case] for an example of the required resources for a particular scenario.-->
-
-**Each Bundle must have:**
-
-1. *MessageHeader*
-1. The root resource referenced by `MessageHeader.focus`
-  - For example, the *Provenance* for an approval notification
-
-**Each Bundle must support:**
-
-1. *Organization* referenced by `MessageHeader.sender`
-1. US Core *Organization*, *Practitioner*, or *PractionerRole* referenced by `MessageHeader.responsible`
-1. US Core *Practitioner*, or *PractionerRole* referenced by `MessageHeader.author`
-    - This is the individual who authorized the event (e.g., the clinician who authorized the admit/discharge)
-1. *All* resources directly referenced by the `MessageHeader.focus` resource. The focal resource is use case dependent.  For example in an approval use case focal resource is the Provenance resource.
-
-   Implementers that use FHIR as their persistence layer may need to modify those resources before assembling the message bundle to avoid sending sensitive or unnecessary data.
-   {:.highlight-note}
-
-1.  *All* resources needed for the Receiver to be able to interpret the notification and process the message *provided* that the resources have a traversal path to or from `MessageHeader.focus` resource.  These requirements are use case specific.
-
-###### How to define the Message Bundle
-
-The set of resources within the message and their relationship to each other can be represented as an interconnected graph of resources as Figure 1 below illustrates (Note that this is a simplified and incomplete representation of the possible resources in notification message bundle; see [Report Planning Artifacts Ready](RO-SMRT-02.html) for a concrete example sceanrio):  
-
-<figure>
-{%include generic-message-graph.svg%}
-<figcaption><strong>Figure XX.XX.XX.XX-XX: Generic Message Graph</strong></figcaption>
+<figure id="figure-smrt-notification-message">
+{% include smrt-notification-message.svg %}
+<figcaption><strong>Figure XX.4.1.3-1: SMRT Notification Message Structure</strong></figcaption>
 </figure>
 <br clear="all"/>
 
-###### Formally Defining the SMRT Notification Message
+- **MessageHeader**: `eventCoding` identifies the notification event using the
+  [SMRT notification event codes](CodeSystem-notification-event-codesystem.html), and the Receiver
+  uses it to determine how to process the message. `source` and `destination` identify the Sender and
+  the Receiver, and `focus` references the resources the event is about.
+- **Focus resources**: The event-specific resources referenced by `MessageHeader.focus`, for example
+  `ImagingStudy` resources that point to DICOM objects, or a `Provenance` resource that records an
+  approval.
+- **Patient**: The patient the notification concerns, identified by the identifiers synchronized
+  through Patient Identity Management [ITI-30] and referenced by the focus resources.
+- **Supporting resources**: Other resources referenced by the focus resources that the Receiver needs
+  to interpret the notification, for example the `Endpoint` resources from which DICOM objects can be
+  retrieved.
 
-The SMRT Notification Message can be formally defined in FHIR using a set of FHIR Profiles that constrain links to the message Bundle. The base [SMRT Notifications MessageHeader Profile] and [SMRT Notifications Bundle Profile] are used to define the base constraints for all notification scenarios.
+The message Bundle **SHALL** contain the MessageHeader, the resources referenced by
+`MessageHeader.focus`, and the Patient. It **SHOULD** contain the supporting resources the Receiver
+needs to process the message, provided that each included resource can be reached by following
+references to or from the MessageHeader. Senders include only data that is relevant to the
+triggering event. See the [Example Planning Artifacts Ready Notification](Bundle-PlanningArtifactsReadyNotification1.html)
+for a complete message.
 
-All the profiles that populate the Bundle get enforced by their references and the [aggregation] element which is constrained to 'bundled'.  This means these references can only point to resources within the same bundle.  Therefore, starting with the MessageHeader profile, the profiled resources within the bundle form a chain of links that define the bundle.
+##### Defining Transaction-Specific Messages
 
-A use case specific Notification Bundle is defined by starting with base constraints in the [SMRT Notifications MessageHeader Profile] and [SMRT Notifications Bundle Profile] and creating a more tightly constrained MessageHeader Profile. Resources that are referenced within the Bundle are profiled to complete the Bundle definition.  Depending on the use case, existing profiles may be used or new profiles defined.
+The base [SMRT Notifications Bundle Profile](StructureDefinition-notifications-bundle.html) and
+[SMRT Notifications MessageHeader Profile](StructureDefinition-notifications-messageheader.html)
+define the constraints common to all SMRT notifications. Each transaction derives a MessageHeader
+profile that fixes the event code and constrains `MessageHeader.focus` to its focus resource profiles,
+for example the [Report Planning Artifacts Ready MessageHeader Profile] used by
+[RO-SMRT-02](RO-SMRT-02.html).
 
-See the Approval use case for an example of using FHIR Profiles to define the Bundle.
+References between the resources of a message are constrained to resources in the same Bundle, using
+the [aggregation] mode `bundled`. Starting from the MessageHeader, the profiles therefore form a chain
+of links that defines the content of the message.
 
-[MessageDefinition] and [GraphDefinition] resources are an alternative to profiling the message bundle's contents. However, at the time of this publication, the implementation community, reference implementations, and validation tooling does not fully support them. FHIR profiling is the more mature mechanism broadly supported by the implementation community, reference implementations, and validation tooling. However, there is no mechanism to enforce profiles in a message on a reverse link because "reverse links" cannot be traversed forward from the MessageHeader. It may also require more artifacts than using MessageDefinition/GraphDefinition.
-{:.stu-note}
+<div markdown="1" class="stu-note">
+[MessageDefinition] and [GraphDefinition] resources are an alternative to profiling the message
+content, but they are not yet fully supported by implementations and validation tools. Profiles
+cannot enforce resources that are reached only through reverse links, such as a resource that
+references a focus resource.
+</div>
 
 ##### Sending Notifications
 
-As shown in Figure 4, when an event or request triggers a notification, the Sender creates a Da Vinci Notification Message Bundle and notifies the Receiver or Intermediary using the `$process-message` operation.
-
-<figure>
-{%include process_message_wf.svg%}
-<figcaption><strong>Figure XX.XX.XX.XX-XX: Sending SMRT Notification</strong></figcaption>
-</figure>
-<br clear="all"/>
-
-- For this guide there is no expectation for a notification response message to be returned from the Receiver to the Sender. Therefore, the $process-message input parameters "async" and "response-url" are not used and the body of this operation is the message bundle itself.
-- In the context of the `$process-message` operation, the Receiver is treated as a ["black box"] and simply accepts and processes the submitted data and there are no further expectations beyond the http level response as defined in the FHIR specification.
-  - The Receiver may sort and filter notifications based on the `MessageHeader.event` codes. For example, `notification-admit` can be used to filter for TODO notifications.
-- There is no expectation that the data submitted represents all the data required by the Notification Receiver, only that the data is known to be relevant to the triggering event.
-
-###### `$process-message` Operation
-
-The `$process-message` operation is invoked by the Sender using the `POST` syntax:
+As shown in Figure XX.4.1.3-2, the Sender creates the SMRT notification message when the triggering
+event occurs and sends it to the Receiver using the `$process-message` operation:
 
 `POST [base]/$process-message`
 
-The body of the operation is the SMRT Notification Message Bundle containing:
+<figure id="figure-sending-smrt-notification">
+{% include process_message_wf.svg %}
+<figcaption><strong>Figure XX.4.1.3-2: Sending an SMRT Notification</strong></figcaption>
+</figure>
+<br clear="all"/>
 
-  1. The MessageHeader which is the first resource in the bundle and contains the the message event code - that identifies the nature of the notification.
-  1. The other resources in the bundle depend on the notification use case and are defined by either the MessageDefinition and GraphDefinition or FHIR Profiles as described above.
+- The body of the request is the message Bundle itself. No response message is returned, so the
+  `async` and `response-url` parameters of `$process-message` are not used.
+- The Receiver accepts the message and processes it according to its event code and internal business
+  rules. The framework sets no expectations beyond the HTTP response.
+- The message contains the data relevant to the triggering event, not necessarily all the data the
+  Receiver needs. The Receiver retrieves additional artifacts, such as the referenced DICOM objects,
+  using the corresponding SMRT retrieve transactions.
 
-An HTTP Status success code is returned on successful submission.
+##### Message Identity and Duplicates
 
+Following [FHIR messaging], each message has a unique `MessageHeader.id`, preferably a UUID, and
+`Bundle.timestamp` records when the message was sent. A Sender that resends a notification, for
+example after a timeout, reuses the `MessageHeader.id` with a new `Bundle.id`. The Receiver can use
+`MessageHeader.id` to recognize the duplicate and process the notification only once.
 
-See the Approval scenario [Example Transactions] for an example of using the `$process-message` operation to send a SMRT Notification Message Bundle.
+##### Delivery and Error Handling
 
-###### Reliable Delivery
+The Receiver responds to `$process-message` with an HTTP status code as defined for the
+[`$process-message`] operation. For successful transactions, `200`, `202`, or `204` **SHALL** be used.
+A `200` or `204` response, indicating that the message was received and is processable, is preferred
+over `202`, which indicates only that the message was received. If an error occurs, an
+[OperationOutcome] **SHOULD** be returned with details of the error. Table XX.4.1.3-1 describes the
+Sender behavior for error responses.
 
-Upon receiving a message, the Receiver may return one of several status codes which is documented in [`$process-message`] definition.  For successful transactions  `200`, `202`, or `204` **SHALL** be used. Using a `200` or `204` response to indicate the message is received and processable is preferred over `202` indicating the message is simply received.  If an error occurs, an [OperationOutcome] **SHOULD** be returned with details documenting the error. Parties should consider impact of failure to send and decide what additional steps to undertake. The following table defines the Sender behavior in response to the following error codes:
+<p id="tXX.4.1.3-1" class="tableTitle"><strong>Table XX.4.1.3-1: Sender Behavior for Error Responses</strong></p>
 
-|Error Code|Sender Behavior|
-|---|---|
-|`401`,`404` +/- OperationOutcome| do not attempt to resend the message without addressing the error|
-|`429` +/- OperationOutcome  |resend message but slow down traffic|
-|`500+` +/- OperationOutcome |may retry resending the message one or more times|
-{:.grid}
+| HTTP status | Sender behavior |
+|-------------|-----------------|
+| `401` or `404`, with or without OperationOutcome | Does not resend the message until the error has been resolved |
+| `429`, with or without OperationOutcome | Resends the message at a reduced rate |
+| `500` or higher, with or without OperationOutcome | Can resend the message one or more times |
+{: .grid}
 
-Note that any mechanism of communicating an error *after* the Receiver has already responded to the Sender will be "out of band".  IF the message cannot be processed and thus the sender address cannot be obtained from the MessageHeader, the sender address could be discovered by inspection of other layers of transport such as is described by the [FHIR at Scale Taskforce (FAST)] authentication piece for server authorization.  See the messaging documentation in FHIR Specification for additional guidance on [reliable delivery].
-
+Errors that occur after the Receiver has responded are handled outside this framework. Because an
+undelivered notification leaves the Receiver's view of the treatment incomplete, implementations
+typically make persistent delivery failures visible to users or system administrators. See also the
+FHIR messaging guidance on [reliable delivery].
 
 ### XX.4.2 Use Cases
 

@@ -16,6 +16,7 @@ Description: "The Notifications Bundle Profile constrains the FHIR [Bundle](http
 * entry ^slicing.discriminator.type = #type
 * entry ^slicing.discriminator.path = "resource"
 * entry ^slicing.rules = #open
+* entry.fullUrl 1..1 MS
 * entry.search 0..0
 * entry.search ^comment = "This element is constrained to min = 0 because of the invariant `bdl-2`"
 * entry.search ^mustSupport = false
@@ -25,6 +26,8 @@ Description: "The Notifications Bundle Profile constrains the FHIR [Bundle](http
 * entry.response 0..0
 * entry.response ^comment = "This element is constrained to min = 0 because of the invariant `bdl-4`"
 * entry.response ^mustSupport = false
-* entry contains messageheader 1..1 MS
+* entry contains messageheader 1..1 MS and patient 1..1 MS
 * entry[messageheader].resource 1..1 MS
 * entry[messageheader].resource only NotificationsMessageHeader
+* entry[patient].resource 1..1 MS
+* entry[patient].resource only SMRTPatient

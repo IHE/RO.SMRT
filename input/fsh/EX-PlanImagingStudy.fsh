@@ -4,7 +4,7 @@ Usage: #example
 Title: "Example Plan Imaging Study"
 Description: "Example of an Imaging Study for a DICOM RT Plan."
 * subject = Reference(Patient1)
-* identifier[StudyUID].value = "2.16.124.113543.6003.2588828330.45298.1"
+* identifier[StudyUID].value = "urn:oid:2.16.124.113543.6003.2588828330.45298.1"
 * identifier[StudyUID].system = "urn:dicom:uid"
 * identifier[StudyUID].type.coding = $DCM#110180 "Study Instance UID"
 * identifier[StudyUID].use = #official

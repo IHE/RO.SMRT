@@ -1,0 +1,40 @@
+@startuml
+' !theme ihe-ro from ./themes
+!pragma layout smetana
+skinparam svgDimensionStyle true
+hide empty members
+hide circle
+hide stereotype
+skinparam ArrowColor Black
+skinparam packageStyle rectangle
+skinparam class {
+  BackgroundColor<<Required>> #4472C4
+  FontColor<<Required>> White
+  BorderColor<<Required>> #2F528F
+  BackgroundColor<<EventDependent>> #B4C7E7
+  FontColor<<EventDependent>> Black
+  BorderColor<<EventDependent>> #8FAADC
+  BackgroundColor<<Optional>> White
+  BorderColor<<Optional>> #7F7F7F
+}
+
+package "SMRT Notification Message Bundle (type: message)" {
+  class "MessageHeader" as MessageHeader <<Required>>
+  class "Focus Resources\n(for example ImagingStudy, Provenance)" as Focus <<Required>>
+  class "Patient" as Patient <<Required>>
+  class "Supporting Resources\n(for example Endpoint)" as Supporting <<EventDependent>>
+  class "Organization" as Organization <<Optional>>
+}
+
+MessageHeader --> Focus : focus
+Focus --> Patient : references
+Focus --> Supporting : references
+MessageHeader ..> Organization : sender
+
+legend right
+  <back:#4472C4><color:white> Required </color></back>
+  <back:#B4C7E7> Event dependent </back>
+  Optional
+endlegend
+
+@enduml
