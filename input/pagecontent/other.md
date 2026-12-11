@@ -33,10 +33,7 @@ This section modifies other IHE profiles or the General Introduction appendices 
 | Editor, add the following new or modified terms to the [IHE Technical Frameworks General Introduction Appendix D](https://profiles.ihe.net/GeneralIntro/ch-D.html): |
 {:.grid .bg-info}
 
-| Term                         | Definition                                                    | Acronyms/Abbreviations | Synonyms    |
-| ---------------------------- | --------------------------------------------------------------| -----------------------| ------------|
-| none |  |
-{:.grid .table-striped}
+{% include smrt-glossary.md %}
 
 
 

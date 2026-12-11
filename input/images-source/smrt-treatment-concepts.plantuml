@@ -1,0 +1,42 @@
+@startuml
+' !theme ihe-ro from ./themes
+!pragma layout smetana
+skinparam svgDimensionStyle true
+hide empty members
+hide circle
+skinparam packageStyle rectangle
+skinparam class {
+  BackgroundColor White
+  BorderColor Black
+}
+
+package "Intent and Prescription" {
+  class "Physician Intent" as PhysicianIntent
+  class "Prescription" as Prescription
+}
+
+package "Treatment Course Structure" {
+  class "Treatment Course" as Course
+  class "Treatment Phase" as Phase
+  class "Treatment Plan" as Plan
+  class "Treatment Fraction" as Fraction
+}
+
+package "Scheduling and Delivery" {
+  class "Treatment Appointment" as Appointment
+  class "Treatment Session" as Session
+  class "Treatment Delivery Record" as Record
+}
+
+Course --> PhysicianIntent : described by
+PhysicianIntent --> Prescription : refined by
+Prescription --> Prescription : detailed by
+Course --> Phase : divided into
+Phase --> Plan : implemented by
+Plan --> Prescription : realizes
+Plan --> Fraction : delivered as
+Appointment --> Session : schedules
+Session --> Fraction : delivers
+Record --> Session : documents
+
+@enduml
