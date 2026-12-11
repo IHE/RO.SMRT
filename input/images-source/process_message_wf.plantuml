@@ -5,13 +5,20 @@ skinparam svgDimensionStyle true
 hide footbox
 participant "Sender" as Sender
 participant "Receiver" as Receiver
+participant "Artifact Source\n(for example OST)" as Source
 activate Sender
+note over Sender : An event triggers a notification
+Sender -> Sender : Create SMRT notification message
+Sender -> Receiver : $process-message (message Bundle)
 activate Receiver
-note over Sender : An event or request triggers a notification
-Sender -> Sender : Create SMRT Notification Message Bundle
-Sender -> Receiver : Initiate $process-message operation
-Receiver --> Sender : Response
-note over Receiver : Process SMRT Notification Message Bundle
+Receiver --> Sender : HTTP response
 deactivate Sender
+Receiver -> Receiver : Process notification based on event code
+opt Referenced artifacts needed
+  Receiver -> Source : Retrieve referenced artifacts (for example DICOM objects)
+  activate Source
+  Source --> Receiver : Artifacts
+  deactivate Source
+end
 deactivate Receiver
 @enduml

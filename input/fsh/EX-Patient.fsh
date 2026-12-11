@@ -1,9 +1,12 @@
 Instance:   Patient1
-InstanceOf: Patient
+InstanceOf: SMRTPatient
 Usage: #example
 Title: "Example Patient"
 Description: "The patient from which all the examples relate"
 * meta.security = http://terminology.hl7.org/CodeSystem/v3-ActReason#HTEST
+* identifier[+].use = #official
+* identifier[=].system = "http://rois.example.org/fhir/sid/patient-id"
+* identifier[=].value = "SMRT-000123"
 * name[+].use = #usual
 * name[=].family = "Schmidt"
 * name[=].given = "John"
