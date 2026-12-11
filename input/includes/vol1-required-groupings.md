@@ -9,7 +9,7 @@ with other actors.*
 "required" sometimes allows for a selection of one of several). To
 SUGGEST other profile groupings or helpful references for other profiles
 to consider, use Section XX.6 Cross Profile Considerations. Use Section
-X.5 for security profile recommendations.*
+XX.5 for security profile recommendations.*
 
 An actor from this profile (Column 1) shall implement all of the
 required transactions and/or content modules in this profile ***in

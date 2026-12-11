@@ -105,7 +105,7 @@ The set of resources within the message and their relationship to each other can
 
 <figure>
 {%include generic-message-graph.svg%}
-<figcaption><strong>Figure X.X.X.X-X: Generic Message Graph</strong></figcaption>
+<figcaption><strong>Figure XX.XX.XX.XX-XX: Generic Message Graph</strong></figcaption>
 </figure>
 <br clear="all"/>
 
@@ -128,7 +128,7 @@ As shown in Figure 4, when an event or request triggers a notification, the Send
 
 <figure>
 {%include process_message_wf.svg%}
-<figcaption><strong>Figure X.X.X.X-X: Sending SMRT Notification</strong></figcaption>
+<figcaption><strong>Figure XX.XX.XX.XX-XX: Sending SMRT Notification</strong></figcaption>
 </figure>
 <br clear="all"/>
 

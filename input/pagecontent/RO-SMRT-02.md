@@ -28,7 +28,7 @@ The roles in this transaction are defined in the following table and may be play
 
 <figure>
 {%include RO-SMRT-02-seq.svg%}
-<figcaption><strong>Figure X.X.X.X-X: Report Planning Artifacts Ready Interaction Diagram</strong></figcaption>
+<figcaption><strong>Figure XX.XX.XX.XX-XX: Report Planning Artifacts Ready Interaction Diagram</strong></figcaption>
 </figure>
 <br clear="all"/>
 
@@ -59,7 +59,7 @@ Each ImagingStudy resource shall represent one or more DICOM SOP Instances assoc
 
 <figure>
 {%include planning-artifact-ready-notification.svg%}
-<figcaption><strong>Figure X.X.X.X-X: Report Planning Artifacts Ready Message Graph</strong></figcaption>
+<figcaption><strong>Figure XX.XX.XX.XX-XX: Report Planning Artifacts Ready Message Graph</strong></figcaption>
 </figure>
 <br clear="all"/>
 

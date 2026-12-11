@@ -1,6 +1,6 @@
 <a name="actors-and-transactions"> </a>
 
-## 1:X.1 SMRT Actors, Transactions, and Content Modules
+## 1:XX.1 SMRT Actors, Transactions, and Content Modules
 
 This section defines the actors, transactions, and/or content modules in this profile. General
 definitions of actors are given in the Technical Frameworks General Introduction [Appendix A](https://profiles.ihe.net/GeneralIntro/ch-A.html).

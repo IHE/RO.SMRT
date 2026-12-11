@@ -24,7 +24,7 @@ The roles in this transaction are defined in the following table and may be play
 
 <figure>
 {%include RO-SMRT-01-seq.svg%}
-<figcaption><strong>Figure X.X.X.X-X: Send Patient Face Photo Interaction Diagram</strong></figcaption>
+<figcaption><strong>Figure XX.XX.XX.XX-XX: Send Patient Face Photo Interaction Diagram</strong></figcaption>
 </figure>
 <br clear="all"/>
 
