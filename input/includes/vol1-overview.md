@@ -108,7 +108,79 @@ Frameworks General Introduction glossary in [Changes to Other IHE Specifications
 
 {% include smrt-glossary.md %}
 
-#### XX.4.1.2 Messaging Framework
+<a name="treatment-state-management"> </a>
+
+#### XX.4.1.2 Treatment State Management and Authority
+
+SMRT supports the shared management of radiation treatments. The ROIS and the TMS each remain
+authoritative for the part of the treatment state they manage, and no single actor controls the
+complete treatment lifecycle. This section summarizes the options considered for distributing this
+authority and the approach taken by this version of the profile.
+
+##### Types of Treatment State
+
+The treatment state shared between the ROIS and the TMS is not a single object. It consists of four
+distinct types, each with a different natural owner:
+
+<p id="tXX.4.1.2-1" class="tableTitle"><strong>Table XX.4.1.2-1: Types of Treatment State</strong></p>
+
+| Type | Description | Typical owner |
+|------|-------------|---------------|
+| Appointment state | Date and time, location, patient, resources, cancellation, and rescheduling of treatment appointments | ROIS |
+| Prospective treatment assignment | Intended association of a treatment appointment with a treatment course, plan, fraction, or session | ROIS, or derived by the TMS, depending on the option |
+| Executable session state | Locally validated treatment configuration of the next treatment session that the TMS prepares and delivers | TMS |
+| Actual course state | Delivered, partial, interrupted, skipped, or completed treatment and its effect on the remaining treatment course | Reconciled between the ROIS and the TMS |
+{: .grid}
+
+The options differ mainly in one question: after the TMS reports a treatment outcome, does the ROIS
+need to interact with the TMS before the TMS prepares or delivers the next scheduled treatment
+session?
+
+##### Options Considered
+
+<p id="tXX.4.1.2-2" class="tableTitle"><strong>Table XX.4.1.2-2: Treatment State Management Options</strong></p>
+
+| Option | ROIS role | TMS role | After a reported outcome |
+|--------|-----------|----------|--------------------------|
+| 1: TMS-managed session progression | Provides patient, appointment, and scheduling information | Determines and executes the next treatment session | No ROIS response needed |
+| 2: Shared prospective management | Also associates treatment appointments with prospective treatment information | Resolves that information against the actual treatment state and executes the treatment session | 2A: no ROIS response unless appointments or assignments change<br/>2B: the ROIS re-aligns the remaining assignments when treatment diverges<br/>2C: the ROIS confirms each next treatment session |
+| 3: ROIS-controlled session sequence | Defines the authoritative sequence of treatment sessions | Validates and executes the assigned treatment sessions | ROIS reconciliation, possibly with authorization, before the next treatment session |
+{: .grid}
+
+Stronger ROIS control improves consistency across the department's treatment devices but increases
+the coupling between the actors and the dependence on ROIS availability. With Options 2C and 3, every
+treatment session depends on a ROIS interaction, and the actors also have to handle retries,
+duplicate or lost messages, outdated state, and recovery after communication loss.
+
+##### Approach in This Version
+
+This version of SMRT follows Option 1:
+
+- The ROIS is authoritative for treatment appointments and maintains the department-wide view of
+  treatment progress based on the treatment outcomes reported by the TMS.
+- The TMS is authoritative for the executable session state, including the determination of the
+  next treatment fraction and the handling of partial, interrupted, and in-progress treatment.
+- The TMS reports actual treatment outcomes to the ROIS. The TMS does not wait for a ROIS response
+  before preparing the next treatment session, so treatment can continue during ROIS or network
+  outages.
+
+Option 2A is under consideration and could be introduced as the profile is developed further and
+discussed in the SMRT committee. With Option 2A, the ROIS would also associate treatment
+appointments with prospective treatment information, which the TMS checks against the treatment
+actually delivered. When treatment diverges, previously sent assignments can become outdated, and
+the TMS follows the actual treatment state.
+
+This approach keeps the actors loosely coupled and the profile implementable in existing products,
+while leaving room for stronger synchronization, such as Option 2B, in later versions.
+
+<div markdown="1" class="stu-note">
+The level at which treatment appointments would be associated with prospective treatment information
+under Option 2A (treatment course, plan, fraction, or session) is not yet decided. Feedback on the
+options and on the handling of divergence, such as partial or missed treatment, plan changes, and
+moving treatment to another treatment device or TMS, is welcome.
+</div>
+
+#### XX.4.1.3 Messaging Framework
 
 ##### Introduction
 
