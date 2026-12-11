@@ -44,11 +44,13 @@ described for completeness, so that SMRT uses a consistent terminology as its sc
 
 ##### Intent and Prescription
 
-The physician intent is the radiation oncologist's high-level description of the treatment. It is
-refined by prescriptions in up to two levels: a high-level prescription derived from the physician
-intent and, where needed, a detailed prescription that adds information such as clinical goals,
-dosimetric objectives and constraints, or motion management. Together they form a three-level
-hierarchy of physician intent, high-level prescription, and detailed prescription.
+The physician intent is the radiation oncologist's high-level description of the treatment. It can
+be refined by prescriptions in up to two further levels: a high-level prescription derived from the
+physician intent and a detailed prescription that adds information such as clinical goals,
+dosimetric objectives and constraints, or motion management. These prescription levels are not
+always used; whether and how they are used varies between sites and clinical practices.
+
+The exchange of physician intent and prescriptions is not within the scope of SMRT.
 
 ##### Treatment Course Structure
 
@@ -64,7 +66,7 @@ treatment fractions, possibly of different treatment plans, are delivered, and t
 documented in a treatment delivery record. The remainder of a partially delivered fraction is usually
 delivered in a later treatment session under the same fraction number, so the number of treatment
 sessions can exceed the number of fractions. Treatment progress compares the delivered treatment with
-the prescriptions.
+the physician intent or prescriptions.
 
 ##### Approvals
 
@@ -266,8 +268,8 @@ session conducted on a standalone treatment device.
 
 to establish a clinically acceptable integration workflow between a standalone treatment device
 and a departmental ROIS. This baseline workflow focuses on the exchange of patient demographics,
-scheduling, and treatment-related artifacts. More advanced interactions, such as the direct
-exchange of prescription information, are considered optional extensions.
+scheduling, and treatment-related artifacts. The exchange of physician intent and prescription
+information is not within the scope of SMRT.
 
 The formal behavioral requirements and core responsibilities for the ROIS and TMS actors are detailed in Section XX.1.1.1 and Section XX.1.1.2 respectively. In this use case, the departmental ROIS manages the overall patient clinical journey, while the specialized TMS manages treatment planning and delivery, feeding status updates and treatment-related artifacts back to the ROIS to maintain a centralized patient record.
 
