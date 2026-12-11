@@ -19,7 +19,96 @@ and created the clinical encounter (utilizing the registration pathways describe
 prior to initiating any SMRT transactions. SMRT transactions then synchronize this pre-existing
 demographic and encounter baseline down to the specialized TMS actor.
 
-#### XX.4.1.1 Messaging Framework
+<a name="radiotherapy-treatment-concepts"> </a>
+
+#### XX.4.1.1 Radiotherapy Treatment Concepts
+
+The ROIS and the TMS exchange information about the same radiotherapy treatment from different
+perspectives: the ROIS manages the overall treatment and its schedule, and the TMS manages the
+treatment plans and their delivery. SMRT therefore uses a common set of treatment concepts. They are
+aligned with the radiotherapy model of DICOM
+([DICOM PS3.3 Section 7.14](https://dicom.nema.org/medical/dicom/current/output/chtml/part03/sect_7.14.html))
+and with the radiotherapy concepts used by HL7 FHIR oncology implementation guides
+([mCODE Radiotherapy Glossary](https://hl7.org/fhir/us/mcode/STU4/glossary.html)).
+
+<div markdown="1" class="stu-note">
+The first phase of SMRT does not address all concepts described in this section. Some concepts are
+described for completeness, so that SMRT uses a consistent terminology as its scope expands.
+</div>
+
+<figure id="figure-smrt-treatment-concepts">
+{% include smrt-treatment-concepts.svg %}
+<figcaption><strong>Figure XX.4.1.1-1: SMRT Radiotherapy Treatment Concepts</strong></figcaption>
+</figure>
+<br clear="all"/>
+
+##### Intent and Prescription
+
+The physician intent is the radiation oncologist's high-level description of the treatment. It can
+be refined by prescriptions in up to two further levels: a high-level prescription derived from the
+physician intent and a detailed prescription that adds information such as clinical goals,
+dosimetric objectives and constraints, or motion management. These prescription levels are not
+always used; whether and how they are used varies between sites and clinical practices.
+
+The exchange of physician intent and prescriptions is not within the scope of SMRT.
+
+##### Treatment Course Structure
+
+A treatment course covers all radiotherapy for a defined tumor or group of tumors and is divided into
+one or more treatment phases. Each treatment phase is implemented by one or more treatment plans, and
+each treatment plan is delivered as a series of treatment fractions. Treatment phases allow fractions
+and dose to be counted continuously when a treatment plan is revised during a phase.
+
+##### Scheduling and Delivery
+
+A treatment appointment schedules a treatment session. During a treatment session, one or more
+treatment fractions, possibly of different treatment plans, are delivered, and the delivery is
+documented in a treatment delivery record. The remainder of a partially delivered fraction is usually
+delivered in a later treatment session under the same fraction number, so the number of treatment
+sessions can exceed the number of fractions. Treatment progress compares the delivered treatment with
+the physician intent or prescriptions.
+
+##### Approvals
+
+SMRT distinguishes three approvals: physician intent approval, plan approval, and treatment approval,
+which is the clinical authorization to deliver a treatment plan.
+
+<div markdown="1" class="stu-note">
+The definitions of physician intent approval, plan approval, and treatment approval are draft. Which
+actor records each approval, and how approvals are communicated between the ROIS and the TMS, is not
+yet agreed.
+</div>
+
+##### Example
+
+The following synthetic example illustrates these concepts:
+
+- The physician intent is curative treatment of the left breast with whole-breast irradiation
+  followed by a sequential boost to the tumor bed.
+- A high-level prescription specifies 40.05 Gy in 15 fractions of 2.67 Gy to the whole breast, and a
+  second specifies 10 Gy in 5 fractions of 2 Gy to the tumor bed. Detailed prescriptions add clinical
+  goals for the heart and the left lung and motion management using deep-inspiration breath-hold
+  (DIBH).
+- The treatment course consists of two treatment phases: phase 1 (whole breast), implemented by
+  treatment plan A, and phase 2 (boost), implemented by treatment plan B.
+- Twenty treatment appointments are initially scheduled. Fraction 8 of treatment plan A is
+  interrupted by a machine fault, and its remainder is delivered in an additional treatment session,
+  so the course requires 21 treatment sessions for 20 fractions.
+- If treatment plan A were revised after fraction 10, the revised treatment plan would deliver its
+  fractions 1 to 5 as fractions 11 to 15 of phase 1.
+
+<a name="smrt-glossary"> </a>
+
+##### Glossary
+
+The following terms are used in this profile. They are also proposed for the IHE Technical
+Frameworks General Introduction glossary in [Changes to Other IHE Specifications](other.html).
+
+<p id="tXX.4.1.1-1" class="tableTitle"><strong>Table XX.4.1.1-1: SMRT Glossary</strong></p>
+
+{% include smrt-glossary.md %}
+
+#### XX.4.1.2 Messaging Framework
 
 ##### Introduction
 
@@ -179,8 +268,8 @@ session conducted on a standalone treatment device.
 
 to establish a clinically acceptable integration workflow between a standalone treatment device
 and a departmental ROIS. This baseline workflow focuses on the exchange of patient demographics,
-scheduling, and treatment-related artifacts. More advanced interactions, such as the direct
-exchange of prescription information, are considered optional extensions.
+scheduling, and treatment-related artifacts. The exchange of physician intent and prescription
+information is not within the scope of SMRT.
 
 The formal behavioral requirements and core responsibilities for the ROIS and TMS actors are detailed in Section XX.1.1.1 and Section XX.1.1.2 respectively. In this use case, the departmental ROIS manages the overall patient clinical journey, while the specialized TMS manages treatment planning and delivery, feeding status updates and treatment-related artifacts back to the ROIS to maintain a centralized patient record.
 
