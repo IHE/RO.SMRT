@@ -62,6 +62,7 @@ message are available for retrieval from the OST.
 <div markdown="1" class="stu-note">
 Whether and how the Sender reports changes to the planning artifacts of a treatment plan, for
 example after replanning or after the approval of the plan has been withdrawn, is not yet defined.
+See open issue [SMRT_005](issues.html#SMRT_005).
 </div>
 
 ##### Message Semantics
@@ -140,7 +141,8 @@ Upon receipt of the message, the Receiver:
   to local policy.
 
 <div markdown="1" class="stu-note">
-The handling of a message for a patient that the Receiver cannot identify is not yet defined.
+The handling of a message for a patient that the Receiver cannot identify is not yet defined. See
+open issue [SMRT_006](issues.html#SMRT_006).
 </div>
 
 ### Protocol Requirements

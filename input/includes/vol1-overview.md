@@ -76,7 +76,7 @@ which is the clinical authorization to deliver a treatment plan.
 <div markdown="1" class="stu-note">
 The definitions of physician intent approval, plan approval, and treatment approval are draft. Which
 actor records each approval, and how approvals are communicated between the ROIS and the TMS, is not
-yet agreed.
+yet agreed. See open issue [SMRT_001](issues.html#SMRT_001).
 </div>
 
 ##### Example
@@ -177,7 +177,8 @@ while leaving room for stronger synchronization, such as Option 2B, in later ver
 The level at which treatment appointments would be associated with prospective treatment information
 under Option 2A (treatment course, plan, fraction, or session) is not yet decided. Feedback on the
 options and on the handling of divergence, such as partial or missed treatment, plan changes, and
-moving treatment to another treatment device or TMS, is welcome.
+moving treatment to another treatment device or TMS, is welcome. See open issue
+[SMRT_002](issues.html#SMRT_002).
 </div>
 
 <a name="messaging-framework"> </a>
@@ -251,13 +252,11 @@ notification events it sends to that Receiver. This corresponds to:
 In each message, `MessageHeader.source.endpoint` identifies the Sender and
 `MessageHeader.destination.endpoint` identifies the Receiver.
 
-<div markdown="1" class="stu-note">
 FHIR subscriptions, including the topic-based subscriptions available for FHIR R4 through the
 [Subscriptions R5 Backport](http://hl7.org/fhir/uv/subscriptions-backport/) implementation guide, are
 not used. They let a Receiver register for notifications at run time, which is not needed when the
 communicating systems are known by configuration. A future version could add subscriptions as an
 alternative if dynamic registration becomes necessary.
-</div>
 
 ##### SMRT Notification Message
 
@@ -303,12 +302,10 @@ References between the resources of a message are constrained to resources in th
 the [aggregation] mode `bundled`. Starting from the MessageHeader, the profiles therefore form a chain
 of links that defines the content of the message.
 
-<div markdown="1" class="stu-note">
 [MessageDefinition] and [GraphDefinition] resources are an alternative to profiling the message
 content, but they are not yet fully supported by implementations and validation tools. Profiles
 cannot enforce resources that are reached only through reverse links, such as a resource that
 references a focus resource.
-</div>
 
 ##### Sending Notifications
 

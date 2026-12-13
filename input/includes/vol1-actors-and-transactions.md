@@ -42,6 +42,14 @@ in other related profiles are shown in dotted lines.
 |         | Retrieve Delivery Artifacts [RO-SMRT-07]            | Responder              | R           | [RO TF-2: 3.SMRT-07](./RO-SMRT-07.html)                               |
 {: .grid}
 
+<div markdown="1" class="stu-note">
+- Whether Patient Identity Management [ITI-30] and Patient Encounter Management [ITI-31] remain SMRT
+  transactions or are replaced by required actor groupings with the ITI Patient Administration
+  Management (PAM) Profile is under review. See open issue [SMRT_003](issues.html#SMRT_003).
+- Whether the TMS also initiates Appointment Notification [RAD-48], as shown for patient check-in in
+  Use Case \#1, is under review. See open issue [SMRT_004](issues.html#SMRT_004).
+</div>
+
 ### XX.1.1 Actors
 The actors in this profile are described in more detail in the sections below.
 
