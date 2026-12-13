@@ -391,7 +391,7 @@ point of management for the patient's entire treatment journey.
 Patient Registration:
 - When a patient is registered in the ROIS, the ROIS sends the patient demographics to the TMS.
 - The ROIS sends the patient encounter information to the TMS.
-- The ROIS sends the patient photo to the TMS either by value in a FHIR message, or by reference
+- The ROIS sends the patient face photo to the TMS either by value in a FHIR message, or by reference
 in a FHIR message for subsequent retrieval from the ROIS.
 - When a series of apppointments are scheduled for the treatment fractions in the ROIS, the ROIS
 sends all scheduled appointments to the TMS.

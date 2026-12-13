@@ -32,7 +32,7 @@ in other related profiles are shown in dotted lines.
 |         | Retrieve Delivery Artifacts [RO-SMRT-07]            | Initiator              | R           | [RO TF-2: 3.SMRT-07](./RO-SMRT-07.html)                               |
 | TMS     | Patient Identity Management [ITI-30]                | Responder              | R           | [ITI TF-2: 3.30](https://profiles.ihe.net/ITI/TF/Volume2/ITI-30.html) |
 |         | Patient Encounter Management [ITI-31]               | Responder              | R           | [ITI TF-2: 3.31](https://profiles.ihe.net/ITI/TF/Volume2/ITI-31.html) |
-|         | Send Patient Photo [RO-SMRT-01]                     | Responder              | R           | [RO TF-2: 3.SMRT-01](./RO-SMRT-01.html)                               |
+|         | Send Patient Face Photo [RO-SMRT-01]                | Responder              | R           | [RO TF-2: 3.SMRT-01](./RO-SMRT-01.html)                               |
 |         | Appointment Notification [RAD-48]                   | Responder              | R           | RAD TF-2: 4.48                                                        |
 |         | Report Planning Artifacts Ready [RO-SMRT-02]        | Initiator              | R           | [RO TF-2: 3.SMRT-02](./RO-SMRT-02.html)                               |
 |         | Report Deliverable Plan Artifact Ready [RO-SMRT-04] | Initiator              | R           | [RO TF-2: 3.SMRT-04](./RO-SMRT-04.html)                               |
