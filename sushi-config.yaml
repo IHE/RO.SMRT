@@ -73,7 +73,7 @@ pages:
     title: 2:3.01 Send Patient Photo [RO-SMRT-01]
     generation: markdown
   RO-SMRT-02.md:
-    title: 2:4.02 Report Planning Artifacts Ready [RO-SMRT-02]
+    title: 2:3.02 Report Planning Artifacts Ready [RO-SMRT-02]
     generation: markdown
   domain-ZZ.md:
     title: 3:?.ZZ Content one [Domain-ZZ]

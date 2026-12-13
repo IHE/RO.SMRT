@@ -180,6 +180,8 @@ options and on the handling of divergence, such as partial or missed treatment, 
 moving treatment to another treatment device or TMS, is welcome.
 </div>
 
+<a name="messaging-framework"> </a>
+
 #### XX.4.1.3 Messaging Framework
 
 SMRT uses a lightweight FHIR messaging framework for notifications that have no suitable HL7 v2 or
@@ -378,9 +380,9 @@ The formal behavioral requirements and core responsibilities for the ROIS and TM
 
 ##### XX.4.2.1.2 Shared Management of Treatment Process Flow
 
-<figure>
+<figure id="figure-usecase1-processflow">
 {% include usecase1-processflow.svg %}
-<figcaption><strong>XX.4.2.2-1: Basic Process Flow in SMRT Profile</strong></figcaption>
+<figcaption><strong>Figure XX.4.2.1.2-1: Basic Process Flow in SMRT Profile</strong></figcaption>
 </figure>
 <br clear="all"/>
 

@@ -123,6 +123,8 @@ The transactions in this profile are summarized in the sections below.
 This profile leverages existing IHE transactions based on HL7 V2 and defines additional
 transactions using HL7 V2, HL7 FHIR, and DICOM standards.
 
+<a name="iti-30"> </a>
+
 #### XX.1.2.1 Patient Identity Management [ITI-30]
 
 Standard: HL7 V2
@@ -131,6 +133,8 @@ This profile reuses the Patient Identity Management [ITI-30] transaction defined
 Patient Administration Management (PAM) Profile.
 
 For more details see [ITI-30](https://profiles.ihe.net/ITI/TF/Volume2/ITI-30.html)
+
+<a name="iti-31"> </a>
 
 #### XX.1.2.2 Patient Encounter Management [ITI-31]
 
@@ -141,6 +145,8 @@ Patient Administration Management (PAM) Profile.
 
 For more details see [ITI-31](https://profiles.ihe.net/ITI/TF/Volume2/ITI-31.html)
 
+<a name="rad-48"> </a>
+
 #### XX.1.2.3 Appointment Notification [RAD-48]
 
 Standard: HL7 V2
@@ -149,6 +155,8 @@ This profile reuses the Appointment Notification [RAD-48] transaction defined in
 Radiology Scheduled Workflow (SWF) Profile.
 
 For more details see [RAD TF-2](https://www.ihe.net/uploadedFiles/Documents/Radiology/IHE_RAD_TF_Vol2.pdf): 4.48.
+
+<a name="ro-smrt-01"> </a>
 
 #### XX.1.2.4 Send Patient Face Photo [RO-SMRT-01]
 
@@ -161,18 +169,24 @@ retrieval.
 
 For more details see the detailed [transaction description](RO-SMRT-01.html).
 
+<a name="ro-smrt-02"> </a>
+
 #### XX.1.2.5 Report Planning Artifacts Ready [RO-SMRT-02]
 
 Standard: FHIR
 
-This transaction is used by the TMS to notify the ROIS that treatment planning artifacts are
-available for retrieval from the OST. Treatment planning artifacts represent information
-produced during treatment planning and include at least the treatment plan, structure sets,
-reference images, and dose information. The notification enables the ROIS to retrieve the
-artifacts required to maintain the treatment workflow record and support treatment progress
-tracking.
+This transaction is used by the TMS to notify the ROIS that the planning artifacts of a treatment
+plan are available. The planning artifacts include the RT Plan or RT Ion Plan, the RT Structure
+Set, the RT Dose, and the CT image series referenced by the RT Structure Set, and may include RT
+Images such as digitally reconstructed radiographs (DRRs), supporting MR and PET image series,
+rigid and deformable spatial registrations, and PDF reports. The DICOM planning artifacts are
+retrieved from the OST, while PDF reports are embedded in the notification. The notification
+enables the ROIS to retrieve the artifacts required to maintain the treatment workflow record and
+support treatment progress tracking.
 
 For more details see the detailed [transaction description](RO-SMRT-02.html).
+
+<a name="ro-smrt-03"> </a>
 
 #### XX.1.2.6 Retrieve Planning Artifacts [RO-SMRT-03]
 
@@ -181,6 +195,8 @@ Standard: DICOM
 This transaction is used by the ROIS to retrieve treatment planning artifacts from the OST.
 
 For more details see the detailed [transaction description](RO-SMRT-03.html).
+
+<a name="ro-smrt-04"> </a>
 
 #### XX.1.2.7 Report Deliverable Plan Artifact Ready [RO-SMRT-04]
 
@@ -194,6 +210,8 @@ maintain the treatment workflow record and support treatment progress tracking.
 
 For more details see the detailed [transaction description](RO-SMRT-04.html).
 
+<a name="ro-smrt-05"> </a>
+
 #### XX.1.2.8 Retrieve Deliverable Plan Artifact [RO-SMRT-05]
 
 Standard: DICOM
@@ -201,6 +219,8 @@ Standard: DICOM
 This transaction is used by the ROIS to retrieve the deliverable plan artifact from the OST.
 
 For more details see the detailed [transaction description](RO-SMRT-05.html).
+
+<a name="ro-smrt-06"> </a>
 
 #### XX.1.2.9 Report Delivery Artifacts Ready [RO-SMRT-06]
 
@@ -213,6 +233,8 @@ procedure information. The notification enables the ROIS to retrieve the artifac
 to maintain the treatment workflow record and support treatment progress tracking.
 
 For more details see the detailed RO-SMRT-06.html.
+
+<a name="ro-smrt-07"> </a>
 
 #### XX.1.2.10 Retrieve Delivery Artifacts [RO-SMRT-07]
 
