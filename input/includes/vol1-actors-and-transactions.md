@@ -226,13 +226,15 @@ For more details see the detailed [transaction description](RO-SMRT-05.html).
 
 Standard: FHIR
 
-This transaction is used by the TMS to notify the ROIS that treatment delivery artifacts are
-available for retrieval from the OST. Treatment delivery artifacts represent information
-produced during the treatment session and include at least the treatment record and
-procedure information. The notification enables the ROIS to retrieve the artifacts required
-to maintain the treatment workflow record and support treatment progress tracking.
+This transaction is used by the TMS to notify the ROIS that the delivery artifacts of a treatment
+session are available. The delivery artifacts include the RT Beams Treatment Records or RT Ion
+Beams Treatment Records of the treatment session, and may include treatment images such as CT, RT
+Image, and MR images, rigid and deformable spatial registrations, and PDF reports. The DICOM
+delivery artifacts are retrieved from the OST, while PDF reports are embedded in the notification.
+The notification enables the ROIS to retrieve the artifacts required to maintain the treatment
+workflow record and support treatment progress tracking.
 
-For more details see the detailed RO-SMRT-06.html.
+For more details see the detailed [transaction description](RO-SMRT-06.html).
 
 <a name="ro-smrt-07"> </a>
 

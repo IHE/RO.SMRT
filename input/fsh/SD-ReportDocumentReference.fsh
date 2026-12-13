@@ -2,7 +2,7 @@ Profile: SMRTReportDocumentReference
 Parent: DocumentReference
 Id: smrt-report-documentreference
 Title: "SMRT Report DocumentReference Profile"
-Description: "The SMRT Report DocumentReference Profile defines expectations for the FHIR DocumentReference resource to represent a report, such as a treatment plan report, that is exchanged within SMRT workflows. The report is a PDF document embedded in the resource, so that the Receiver does not need to retrieve it separately."
+Description: "The SMRT Report DocumentReference Profile defines expectations for the FHIR DocumentReference resource to represent a report, such as a treatment plan report or a treatment session report, that is exchanged within SMRT workflows. The report is a PDF document embedded in the resource, so that the Receiver does not need to retrieve it separately."
 * ^status = #active
 * id 1.. MS
 * status MS

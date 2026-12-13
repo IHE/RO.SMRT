@@ -1,0 +1,24 @@
+@startuml
+' !theme ihe-ro from ./themes
+
+skinparam svgDimensionStyle true
+hide footbox
+participant "Sender\n(TMS)" as Sender
+participant "Receiver\n(ROIS)" as Receiver
+participant "OST" as OST
+activate Sender
+note over Sender : A treatment session\nhas been performed
+Sender -> Sender : Create Report Delivery\nArtifacts Ready message
+Sender -> Receiver : Report Delivery Artifacts Ready Message\n$process-message (message Bundle)
+activate Receiver
+Receiver --> Sender : HTTP response
+deactivate Sender
+Receiver -> Receiver : Process notification
+opt Delivery artifacts needed
+  Receiver -> OST : [[volume-1.html#ro-smrt-07 Retrieve Delivery Artifacts &#91;RO-SMRT-07&#93;]]
+  activate OST
+  OST --> Receiver : Delivery artifacts
+  deactivate OST
+end
+deactivate Receiver
+@enduml

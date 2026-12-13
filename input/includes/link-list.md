@@ -11,6 +11,7 @@
 [Capability Statements]: artifacts.html#1
 [Notifications Bundle Profile]: StructureDefinition-notifications-bundle.html
 [Report Planning Artifacts Ready MessageHeader Profile]: StructureDefinition-planning-artifacts-notification-messageheader.html
+[Report Delivery Artifacts Ready MessageHeader Profile]: StructureDefinition-delivery-artifacts-notification-messageheader.html
 [Downloads]: downloads.html "Downloads Page"
 [Dynamic Registration for SMART Apps]: http://www.udap.org/udap-dynamic-client-registration.html
 [ElementDefinition.mustSupport]: {{site.data.fhir.path}}elementdefinition-definitions.html#ElementDefinition.mustSupport

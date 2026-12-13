@@ -43,7 +43,7 @@ loop For each treatment session
   end
 ...
   TMS -[#a8a8a8]> TMS : Manage Treatment Session Delivery
-  TMS -> ROIS : [[#ro-smrt-06{Volume 1 Section XX.1.2.9} Report Delivery Artifacts Ready &#91;RO-SMRT-06&#93;]]
+  TMS -> ROIS : [[RO-SMRT-06.html Report Delivery Artifacts Ready &#91;RO-SMRT-06&#93;]]
   ROIS -> OST : [[#ro-smrt-07{Volume 1 Section XX.1.2.10} Retrieve Delivery Artifacts &#91;RO-SMRT-07&#93;]]
   ...
   ROIS -[#a8a8a8]> ROIS : Track Treatment Progress

@@ -75,6 +75,9 @@ pages:
   RO-SMRT-02.md:
     title: 2:3.02 Report Planning Artifacts Ready [RO-SMRT-02]
     generation: markdown
+  RO-SMRT-06.md:
+    title: 2:3.06 Report Delivery Artifacts Ready [RO-SMRT-06]
+    generation: markdown
   domain-ZZ.md:
     title: 3:?.ZZ Content one [Domain-ZZ]
     generation: markdown
@@ -104,6 +107,7 @@ menu:
   Volume 2:
     "Send Patient Face Photo [RO-SMRT-01]": RO-SMRT-01.html
     "Report Planning Artifacts Ready [RO-SMRT-02]": RO-SMRT-02.html
+    "Report Delivery Artifacts Ready [RO-SMRT-06]": RO-SMRT-06.html
   Volume 3:
     "Content one [Domain-ZZ]": domain-ZZ.html
   Artifacts: artifacts.html
