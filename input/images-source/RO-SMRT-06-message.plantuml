@@ -1,0 +1,58 @@
+@startuml
+' !theme ihe-ro from ./themes
+!pragma layout smetana
+skinparam svgDimensionStyle true
+hide empty members
+hide circle
+hide stereotype
+skinparam ArrowColor Black
+skinparam packageStyle rectangle
+skinparam class {
+  BackgroundColor<<Required>> #4472C4
+  FontColor<<Required>> White
+  AttributeFontColor<<Required>> White
+  BorderColor<<Required>> #2F528F
+  BackgroundColor<<Optional>> White
+  BorderColor<<Optional>> #7F7F7F
+}
+' Links inside the dark Required boxes use white text to stay readable
+<style>
+.Required {
+  HyperLinkColor white
+}
+</style>
+
+package "Report Delivery Artifacts Ready Message Bundle (type: message)" {
+  class "MessageHeader" as MessageHeader <<Required>> [[StructureDefinition-delivery-artifacts-notification-messageheader.html{Delivery Artifacts Notification MessageHeader Profile}]] {
+    {field} event: notification-delivery-artifacts-ready
+  }
+  class "Required Delivery Artifacts" as Required <<Required>> {
+    {field} either [[StructureDefinition-treatment-record-imaging-study.html{SMRT Treatment Record ImagingStudy Profile} ImagingStudy: RT Beams Treatment Record]] (1..*)
+    {field} or [[StructureDefinition-treatment-record-imaging-study.html{SMRT Treatment Record ImagingStudy Profile} ImagingStudy: RT Ion Beams Treatment Record]] (1..*)
+  }
+  class "Optional Delivery Artifacts" as Optional <<Optional>> {
+    {field} [[StructureDefinition-ct-imaging-study.html{SMRT CT ImagingStudy Profile} ImagingStudy: CT image series, such as CBCT]] (0..*)
+    {field} [[StructureDefinition-rt-image-imaging-study.html{SMRT RT Image ImagingStudy Profile} ImagingStudy: RT Image, such as setup image]] (0..*)
+    {field} [[StructureDefinition-mr-imaging-study.html{SMRT MR ImagingStudy Profile} ImagingStudy: MR image series]] (0..*)
+    {field} [[StructureDefinition-registration-imaging-study.html{SMRT Registration ImagingStudy Profile} ImagingStudy: spatial registration]] (0..*)
+    {field} [[StructureDefinition-smrt-report-documentreference.html{SMRT Report DocumentReference Profile} DocumentReference: embedded PDF report]] (0..*)
+  }
+  class "Patient" as Patient <<Required>> [[StructureDefinition-smrt-patient.html{SMRT Patient Profile}]]
+  class "Endpoint\n(DICOM)" as Endpoint <<Required>> [[StructureDefinition-smrt-endpoint.html{SMRT Endpoint}]]
+  class "Organization" as Organization <<Optional>>
+}
+
+MessageHeader --> Required : focus
+MessageHeader --> Optional : focus
+MessageHeader ..> Organization : sender
+Required --> Patient : subject
+Optional --> Patient : subject
+Required --> Endpoint : endpoint
+Optional --> Endpoint : endpoint\n(ImagingStudy)
+
+legend right
+  <back:#4472C4><color:white> Required </color></back>
+  Optional
+endlegend
+
+@enduml

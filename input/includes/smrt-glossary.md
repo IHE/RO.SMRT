@@ -1,7 +1,7 @@
 | Term | Definition | Acronyms/Abbreviations | Synonyms |
 | ---- | ---------- | ---------------------- | -------- |
 | Deliverable Plan | A treatment plan that the Treatment Management System (TMS) has enriched with treatment delivery parameters, such as patient setup information and tolerance tables, for use in treatment delivery. | | Deliverable plan artifact |
-| Delivery Artifacts | Information produced during a treatment session and made available for retrieval, including treatment delivery records and procedure information. | | Treatment delivery artifacts |
+| Delivery Artifacts | Information produced during a treatment session and made available to other systems, such as treatment delivery records, treatment images acquired for patient positioning or treatment verification, spatial registrations, and treatment session reports. | | Treatment delivery artifacts |
 | Physician Intent | The radiation oncologist's high-level description of how curative or palliative radiotherapy is to be achieved for a patient, such as the treatment sites, the use of external beam radiotherapy or brachytherapy, the total dose, the dose per fraction, and the fractionation scheme. It is the top level of the intent and prescription hierarchy and can be refined by prescriptions. | | RT Physician Intent |
 | Physician Intent Approval | *Draft.* The radiation oncologist's approval of the physician intent, recorded in the Radiation Oncology Information System (ROIS). | | |
 | Plan Approval | *Draft.* Approval that a treatment plan is technically acceptable for treatment delivery, recorded in the TMS by authorized staff such as a planner, dosimetrist, or medical physicist. | | Technical plan approval |
