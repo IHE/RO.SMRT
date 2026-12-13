@@ -24,6 +24,7 @@ This guide is organized into the following sections:
 2. Volume 2: Transaction Detail
    1. [Send Patient Face Photo \[RO-SMRT-01\]](RO-SMRT-01.html)
    1. [Report Planning Artifacts Ready \[RO-SMRT-02\]](RO-SMRT-02.html)
+   1. [Retrieve DICOM Artifacts \[RO-SMRT-03\]](RO-SMRT-03.html)
    1. [Report Delivery Artifacts Ready \[RO-SMRT-06\]](RO-SMRT-06.html)
    1. **TODO: point to the Volume 2 Appendix if there is one**
 3. Volume 3: Metadata and Content

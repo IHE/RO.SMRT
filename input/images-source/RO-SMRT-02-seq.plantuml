@@ -15,7 +15,7 @@ Receiver --> Sender : HTTP response
 deactivate Sender
 Receiver -> Receiver : Process notification
 opt Planning artifacts needed
-  Receiver -> OST : [[volume-1.html#ro-smrt-03 Retrieve Planning Artifacts &#91;RO-SMRT-03&#93;]]
+  Receiver -> OST : [[RO-SMRT-03.html Retrieve DICOM Artifacts &#91;RO-SMRT-03&#93;]]
   activate OST
   OST --> Receiver : Planning artifacts
   deactivate OST

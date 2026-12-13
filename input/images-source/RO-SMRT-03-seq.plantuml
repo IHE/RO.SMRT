@@ -1,0 +1,27 @@
+@startuml
+' !theme ihe-ro from ./themes
+
+skinparam svgDimensionStyle true
+hide footbox
+participant "Requester\n(ROIS)" as Requester
+participant "Responder\n(OST)" as Responder
+note over Requester : Retrieval mechanism agreed\nwhen the systems are configured
+alt C-MOVE
+  Requester -> Responder : C-MOVE Request
+  activate Responder
+  Responder -> Requester : C-STORE sub-operations\n(to the Move Destination)
+  Responder --> Requester : C-MOVE Response
+  deactivate Responder
+else C-GET
+  Requester -> Responder : C-GET Request
+  activate Responder
+  Responder -> Requester : C-STORE sub-operations\n(on the same association)
+  Responder --> Requester : C-GET Response
+  deactivate Responder
+else WADO-RS
+  Requester -> Responder : Get Instances Request (HTTP GET)
+  activate Responder
+  Responder --> Requester : Get Instances Response\n(multipart/related; type="application/dicom")
+  deactivate Responder
+end
+@enduml

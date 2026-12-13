@@ -6,8 +6,9 @@ Oncology Information System (ROIS) actors.
 
 The Report Planning Artifacts Ready [RO-SMRT-02] transaction is used by the TMS to notify the
 ROIS that the planning artifacts of a treatment plan are available. The ROIS retrieves the DICOM
-planning artifacts it needs from the Object Storage (OST) using Retrieve Planning Artifacts
-[RO-SMRT-03]. PDF reports are embedded in the notification.
+planning artifacts it needs from the Object Storage (OST) using
+[Retrieve DICOM Artifacts \[RO-SMRT-03\]](RO-SMRT-03.html). PDF reports are embedded in the
+notification.
 
 The transaction uses the SMRT [messaging framework](volume-1.html#messaging-framework) described in
 Volume 1 Section XX.4.1.3. This section defines only the requirements that are specific to this
@@ -134,8 +135,8 @@ Upon receipt of the message, the Receiver:
 - **SHALL** identify the patient using the identifiers in the Patient resource, which are
   synchronized through Patient Identity Management [ITI-30];
 - **MAY** retrieve the DICOM planning artifacts it needs, for example the RT Plan for treatment
-  progress tracking, from the OST using Retrieve Planning Artifacts [RO-SMRT-03], based on the UIDs
-  and the Endpoint in the ImagingStudy resources;
+  progress tracking, from the OST using [Retrieve DICOM Artifacts \[RO-SMRT-03\]](RO-SMRT-03.html),
+  based on the UIDs and the Endpoint in the ImagingStudy resources;
 - **MAY** store the embedded PDF reports and make them available to users; and
 - **MAY** update its workflow state, such as the planning status of the treatment course, according
   to local policy.

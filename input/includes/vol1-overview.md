@@ -194,8 +194,8 @@ implementation guide and follows a notify-pull pattern:
 2. The Sender pushes a FHIR message Bundle describing the event to the Receiver using the
    [`$process-message`] operation.
 3. The Receiver processes the notification according to its event code and, where needed,
-   retrieves the referenced artifacts, such as DICOM objects, using the corresponding SMRT retrieve
-   transaction.
+   retrieves the referenced artifacts, such as DICOM objects, using
+   [Retrieve DICOM Artifacts \[RO-SMRT-03\]](RO-SMRT-03.html).
 
 SMRT uses the FHIR message Bundle and the `$process-message` operation like any other FHIR RESTful
 operation, without implementing the complete [FHIR messaging] framework. A Receiver does not need to
@@ -222,8 +222,8 @@ radiation oncology department, which leads to the following differences:
 - Human participants, such as the person who approved a treatment plan, are recorded in the focus
   resources, for example in `Provenance.agent`, rather than in `MessageHeader.author` or
   `MessageHeader.responsible`.
-- Additional data are retrieved through SMRT retrieve transactions, such as the DICOM retrieval of
-  planning artifacts, rather than through FHIR RESTful searches.
+- Additional data, such as the referenced DICOM artifacts, are retrieved through Retrieve DICOM
+  Artifacts [RO-SMRT-03] rather than through FHIR RESTful searches.
 - SMRT is an international profile and does not depend on US Core or other realm-specific profiles.
 
 ##### Preconditions and Assumptions
@@ -326,7 +326,7 @@ event occurs and sends it to the Receiver using the `$process-message` operation
   rules. The framework sets no expectations beyond the HTTP response.
 - The message contains the data relevant to the triggering event, not necessarily all the data the
   Receiver needs. The Receiver retrieves additional artifacts, such as the referenced DICOM objects,
-  using the corresponding SMRT retrieve transactions.
+  using Retrieve DICOM Artifacts [RO-SMRT-03].
 
 ##### Message Identity and Duplicates
 
