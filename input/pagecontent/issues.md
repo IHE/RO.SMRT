@@ -1,20 +1,208 @@
+<a name="significant-changes"> </a>
 
-## Significant Changes
+### Significant Changes
 
-### Significant Changes from Revision x.x
+This is the first version of the SMRT Profile. There are no significant changes from a previous
+revision.
 
-- change 1
-- change 2
-- etc.
+<a name="issues"> </a>
 
-## Issues
+### Issues
 
-### Submit an Issue
+<a name="submit-an-issue"> </a>
 
-### Open Issues
+#### Submit an Issue
 
-- ToDo_001: this is open issue 1
+IHE welcomes [new issues](https://github.com/IHE/RO.SMRT/issues/new) from the GitHub community. For
+those without GitHub access, issues can be submitted using the
+[Radiation Oncology Public Comment form](https://www.ihe.net/Radiation_Oncology_Public_Comments/).
 
-### Closed Issues
+As issues are submitted, they are managed as [SMRT GitHub issues](https://github.com/IHE/RO.SMRT/issues),
+where discussions and workarounds can be found. After the profile is published, critical issues are
+processed using the [IHE Change Proposal](https://wiki.ihe.net/index.php/Category:CPs) process.
 
-- ToDo_002: this is closed issue 2
+<a name="open-issues"> </a>
+
+#### Open Issues
+
+IHE-RO invites comments on the following issues. Each open issue is tracked as a GitHub issue with the
+label [`open-issue`](https://github.com/IHE/RO.SMRT/issues?q=label%3Aopen-issue).
+
+<a name="SMRT_001"> </a>
+
+##### SMRT_001: Representation and Exchange of Approvals
+
+[GitHub issue \#26](https://github.com/IHE/RO.SMRT/issues/26). Affects:
+[Approvals](volume-1.html#radiotherapy-treatment-concepts) in Volume 1 Section XX.4.1.1,
+[Table XX.1-1](volume-1.html#actors-and-transactions), and the Treatment Approval steps of
+[Use Case \#1](volume-1.html#figure-usecase1-processflow).
+
+**Question:** Which actor records the physician intent approval, the plan approval, and the treatment
+approval, and how are approvals communicated between the ROIS and the TMS?
+
+**Current position:** The definitions of the three approvals are draft. Use Case \#1 describes the ROIS
+sending the treatment approval to the TMS, but no transaction in Table XX.1-1 conveys approvals. The
+guide defines the [Approval Notification MessageHeader Profile](StructureDefinition-approval-notification-messageheader.html),
+the [Plan Approval Provenance Profile](StructureDefinition-plan-approval-provenance.html), and the
+`notification-plan-approval` event code, which are not yet used by a transaction.
+
+<a name="SMRT_002"> </a>
+
+##### SMRT_002: Granularity of Prospective Treatment Assignments Under Option 2A
+
+[GitHub issue \#27](https://github.com/IHE/RO.SMRT/issues/27). Affects:
+[Treatment State Management and Authority](volume-1.html#treatment-state-management) in Volume 1
+Section XX.4.1.2.
+
+**Question:** If Option 2A is introduced, at which level are treatment appointments associated with
+prospective treatment information: treatment course, treatment plan, treatment fraction, or treatment
+session? How is divergence handled, such as partial or missed treatment, plan changes, and moving
+treatment to another treatment device or TMS?
+
+**Current position:** This version of SMRT follows Option 1. Option 2A is under consideration and could
+be introduced as the profile is developed further.
+
+<a name="SMRT_003"> </a>
+
+##### SMRT_003: Patient Identity and Encounter Management as Required Actor Groupings
+
+[GitHub issue \#4](https://github.com/IHE/RO.SMRT/issues/4). Affects:
+[Table XX.1-1](volume-1.html#actors-and-transactions),
+[Required Actor Groupings](volume-1.html#required-groupings), and
+[Cross-Profile Considerations](volume-1.html#other-grouping).
+
+**Question:** Should Patient Identity Management [ITI-30] and Patient Encounter Management [ITI-31] be
+replaced by required actor groupings with the actors of the ITI Patient Administration Management
+(PAM) Profile, instead of being listed as SMRT transactions?
+
+**Current position:** Both transactions are listed as SMRT transactions in Table XX.1-1. A grouping is
+only possible if SMRT does not relax any PAM requirements. How patient information flowing from the
+TMS to the ROIS is handled also needs to be documented.
+
+<a name="SMRT_004"> </a>
+
+##### SMRT_004: Direction of Appointment Notification [RAD-48]
+
+[GitHub issue \#28](https://github.com/IHE/RO.SMRT/issues/28). Affects:
+[Table XX.1-1](volume-1.html#actors-and-transactions), Figure XX.1-2, and the Treatment Delivery
+steps of [Use Case \#1](volume-1.html#figure-usecase1-processflow).
+
+**Question:** Does the TMS also initiate Appointment Notification [RAD-48], for example when the patient
+checks in for a treatment appointment at the TMS? If so, which SIU trigger event represents the patient
+check-in?
+
+**Current position:** Table XX.1-1 and Figure XX.1-2 list the TMS only as the responder of [RAD-48].
+The Use Case \#1 process flow shows either the ROIS or the TMS sending an SIU^S13 message at patient
+check-in.
+
+<a name="SMRT_005"> </a>
+
+##### SMRT_005: Reporting Changes to Planning Artifacts
+
+[GitHub issue \#29](https://github.com/IHE/RO.SMRT/issues/29). Affects: the Trigger
+Events of [Report Planning Artifacts Ready \[RO-SMRT-02\]](RO-SMRT-02.html).
+
+**Question:** Whether and how does the TMS report changes to the planning artifacts of a treatment
+plan, for example after replanning or after the approval of the plan has been withdrawn?
+
+**Current position:** The TMS reports the planning artifacts after a treatment plan has been imported
+and approved. Changes to reported planning artifacts are not addressed.
+
+<a name="SMRT_006"> </a>
+
+##### SMRT_006: Notifications for Patients the Receiver Cannot Identify
+
+[GitHub issue \#30](https://github.com/IHE/RO.SMRT/issues/30). Affects: the Expected
+Actions of [RO-SMRT-02](RO-SMRT-02.html) and [RO-SMRT-06](RO-SMRT-06.html), and the
+[messaging framework](volume-1.html#messaging-framework) in Volume 1 Section XX.4.1.3.
+
+**Question:** How does the Receiver of a notification respond and proceed when it cannot identify the
+patient, for example which HTTP status and OperationOutcome it returns, and whether it accepts the
+notification for later reconciliation?
+
+**Current position:** The Receiver identifies the patient using the identifiers synchronized through
+Patient Identity Management [ITI-30]. The behavior when the patient cannot be identified is not
+defined.
+
+<a name="SMRT_007"> </a>
+
+##### SMRT_007: Treatment Sessions Without Delivered Radiation
+
+[GitHub issue \#31](https://github.com/IHE/RO.SMRT/issues/31). Affects: the Trigger
+Events of [Report Delivery Artifacts Ready \[RO-SMRT-06\]](RO-SMRT-06.html) and the Treatment Delivery
+steps of [Use Case \#1](volume-1.html#figure-usecase1-processflow).
+
+**Question:** How is a treatment session reported that ends without delivered radiation, for example
+when the treatment session is canceled after patient check-in?
+
+**Current position:** [RO-SMRT-06] requires at least one treatment record, so it cannot report a
+treatment session without delivered radiation. Use Case \#1 states that the TMS reports when a
+treatment session is complete or canceled.
+
+<a name="SMRT_008"> </a>
+
+##### SMRT_008: Identification of the Treatment Appointment in Delivery Notifications
+
+[GitHub issue \#32](https://github.com/IHE/RO.SMRT/issues/32). Affects: the Message
+Semantics of [Report Delivery Artifacts Ready \[RO-SMRT-06\]](RO-SMRT-06.html).
+
+**Question:** Does the [RO-SMRT-06] message identify the treatment appointment of the treatment
+session, for example to associate the delivery artifacts with an appointment scheduled through
+Appointment Notification [RAD-48]? If so, how is the appointment identified?
+
+**Current position:** The message does not identify the treatment appointment. The ROIS tracks
+treatment progress based on the treatment records.
+
+<a name="closed-issues"> </a>
+
+#### Closed Issues
+
+These issues have been decided and are documented in this guide.
+
+<a name="SMRT_009"> </a>
+
+##### SMRT_009: Subscription to Notifications at Run Time
+
+Decided before the first publication. Affects: the
+[messaging framework](volume-1.html#messaging-framework) in Volume 1 Section XX.4.1.3.
+
+**Question:** Should a Receiver subscribe to notifications at run time, for example using FHIR
+subscriptions or the [Subscriptions R5 Backport](http://hl7.org/fhir/uv/subscriptions-backport/)
+implementation guide?
+
+**Resolution:** No. Each Sender is configured with the `$process-message` endpoint of each Receiver
+and with the notification events it sends to that Receiver, as in Da Vinci Unsolicited Notifications
+and HL7 v2 messaging. A future version could add subscriptions as an alternative if dynamic
+registration becomes necessary.
+
+<a name="SMRT_010"> </a>
+
+##### SMRT_010: Definition of the Message Content
+
+Decided before the first publication. Affects: the
+[messaging framework](volume-1.html#messaging-framework) in Volume 1 Section XX.4.1.3.
+
+**Question:** Should the content of SMRT notification messages be defined using MessageDefinition and
+GraphDefinition resources?
+
+**Resolution:** No. The message content is defined by profiles that constrain `MessageHeader.focus` and
+the references between the resources of a message to resources in the same Bundle. MessageDefinition
+and GraphDefinition resources are not yet fully supported by implementations and validation tools.
+Profiles cannot enforce resources that are reached only through reverse links.
+
+<a name="SMRT_011"> </a>
+
+##### SMRT_011: Treatment State Authority in This Version
+
+Decided before the first publication. Affects:
+[Treatment State Management and Authority](volume-1.html#treatment-state-management) in Volume 1
+Section XX.4.1.2.
+
+**Question:** Which treatment state management model does this version of SMRT follow?
+
+**Resolution:** Option 1. The ROIS is authoritative for treatment appointments, the TMS is
+authoritative for the executable session state, and the TMS reports actual treatment outcomes without
+waiting for a ROIS response. Option 2A remains under consideration, see
+[SMRT_002](#SMRT_002). Options 2B, 2C, and 3 are documented as considered alternatives.
+
+{% include link-list.md %}

@@ -120,6 +120,39 @@ The issue or pull request should make clear:
 - relevant IHE-RO decisions, issue numbers, or Change Proposal identifiers;
 - expected effects on existing implementations and examples.
 
+### 4.3 Track open issues
+
+An open issue is a question about the profile that needs an IHE-RO committee decision or feedback
+from reviewers and implementers, such as an undecided design choice or an inconsistency between
+requirements. Defects, editorial work, and tooling tasks are tracked as ordinary GitHub issues and are
+not open issues.
+
+IHE-RO follows the convention of published IHE FHIR implementation guides, such as the ITI MHD and
+PDQm guides:
+
+- Track each open issue as a GitHub issue with the label `open-issue`.
+- Give each open issue a stable identifier `<PROFILE>_nnn`, for example `SMRT_005`. Number the
+  identifiers consecutively and never reuse them. Start the GitHub issue title with the identifier.
+- List each open issue in the Open Issues section of `input/pagecontent/issues.md`, with an anchor
+  named after its identifier, the link to the GitHub issue, the affected sections, the question, and
+  the current position. Do not use normative keywords in these entries.
+- Where an open issue affects specific content, add a short `stu-note` to that content that states
+  the question and links to the entry, for example `See open issue [SMRT_005](issues.html#SMRT_005).`
+  Keep the full description in `issues.md`.
+- When an open issue is resolved, move its entry to Closed Issues with the resolution, update or
+  remove the related `stu-note` boxes, and close the GitHub issue with a reference to the resolving
+  pull request. Make these updates in the pull request that resolves the issue.
+- Record decisions that reviewers are likely to question as closed issues, even if they were made
+  without a GitHub issue.
+- Before a publication, resolve or close the GitHub issues that are not labeled `open-issue`. Open
+  issues remain open and are published in `issues.md`.
+
+To list the open issues:
+
+```bash
+gh issue list --label open-issue
+```
+
 ## 5. Branch naming conventions
 
 Use the following format:
@@ -454,6 +487,7 @@ Before requesting review, confirm:
 
 - [ ] The branch was created from the current `master` branch.
 - [ ] The change is linked to an issue or Change Proposal when appropriate.
+- [ ] Open issues raised or resolved by the change are updated in GitHub, `issues.md`, and the related `stu-note` boxes.
 - [ ] The pull request contains one logically cohesive change.
 - [ ] Narrative and computable artifacts express the same requirement.
 - [ ] New or changed profiles have clear scope, title, description, and canonical identity.

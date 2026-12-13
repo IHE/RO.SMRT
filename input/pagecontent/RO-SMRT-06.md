@@ -63,10 +63,11 @@ message are available for retrieval from the OST.
 The following aspects are not yet defined:
 
 - The reporting of treatment sessions that end without delivered radiation, for example when the
-  treatment session is canceled after patient check-in.
+  treatment session is canceled after patient check-in. See open issue
+  [SMRT_007](issues.html#SMRT_007).
 - Whether the message identifies the treatment appointment of the treatment session, for example to
   associate the delivery artifacts with an appointment scheduled through Appointment Notification
-  [RAD-48].
+  [RAD-48]. See open issue [SMRT_008](issues.html#SMRT_008).
 </div>
 
 ##### Message Semantics
@@ -149,7 +150,8 @@ Section XX.4.1.2. Apart from the HTTP response, the TMS does not wait for a resp
 before it prepares the next treatment session.
 
 <div markdown="1" class="stu-note">
-The handling of a message for a patient that the Receiver cannot identify is not yet defined.
+The handling of a message for a patient that the Receiver cannot identify is not yet defined. See
+open issue [SMRT_006](issues.html#SMRT_006).
 </div>
 
 ### Protocol Requirements
