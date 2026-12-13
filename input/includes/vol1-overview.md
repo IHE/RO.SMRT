@@ -180,6 +180,8 @@ options and on the handling of divergence, such as partial or missed treatment, 
 moving treatment to another treatment device or TMS, is welcome.
 </div>
 
+<a name="messaging-framework"> </a>
+
 #### XX.4.1.3 Messaging Framework
 
 SMRT uses a lightweight FHIR messaging framework for notifications that have no suitable HL7 v2 or
@@ -378,9 +380,9 @@ The formal behavioral requirements and core responsibilities for the ROIS and TM
 
 ##### XX.4.2.1.2 Shared Management of Treatment Process Flow
 
-<figure>
+<figure id="figure-usecase1-processflow">
 {% include usecase1-processflow.svg %}
-<figcaption><strong>XX.4.2.2-1: Basic Process Flow in SMRT Profile</strong></figcaption>
+<figcaption><strong>Figure XX.4.2.1.2-1: Basic Process Flow in SMRT Profile</strong></figcaption>
 </figure>
 <br clear="all"/>
 
@@ -389,7 +391,7 @@ point of management for the patient's entire treatment journey.
 Patient Registration:
 - When a patient is registered in the ROIS, the ROIS sends the patient demographics to the TMS.
 - The ROIS sends the patient encounter information to the TMS.
-- The ROIS sends the patient photo to the TMS either by value in a FHIR message, or by reference
+- The ROIS sends the patient face photo to the TMS either by value in a FHIR message, or by reference
 in a FHIR message for subsequent retrieval from the ROIS.
 - When a series of apppointments are scheduled for the treatment fractions in the ROIS, the ROIS
 sends all scheduled appointments to the TMS.

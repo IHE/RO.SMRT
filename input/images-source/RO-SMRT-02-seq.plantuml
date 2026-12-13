@@ -3,12 +3,22 @@
 
 skinparam svgDimensionStyle true
 hide footbox
-participant "Sender" as Sender
-participant "Receiver" as Receiver
+participant "Sender\n(TMS)" as Sender
+participant "Receiver\n(ROIS)" as Receiver
+participant "OST" as OST
 activate Sender
+note over Sender : Planning artifacts of a\ntreatment plan are available
+Sender -> Sender : Create Report Planning\nArtifacts Ready message
+Sender -> Receiver : Report Planning Artifacts Ready Message\n$process-message (message Bundle)
 activate Receiver
-Sender -> Receiver : Initiates $process-message operation
-Receiver --> Sender : Response
+Receiver --> Sender : HTTP response
 deactivate Sender
+Receiver -> Receiver : Process notification
+opt Planning artifacts needed
+  Receiver -> OST : [[volume-1.html#ro-smrt-03 Retrieve Planning Artifacts &#91;RO-SMRT-03&#93;]]
+  activate OST
+  OST --> Receiver : Planning artifacts
+  deactivate OST
+end
 deactivate Receiver
 @enduml

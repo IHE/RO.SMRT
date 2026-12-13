@@ -7,7 +7,7 @@ Description: "The SMRT Plan ImagingStudy Profile defines expectations for the FH
 * modality from $dicom-cid-33-Modality
 * series 1..1 MS
   * modality = $DCM#RTPLAN
-  * instance 0..* MS
+  * instance 1..1 MS
     * uid MS
     * sopClass 1..1 MS
     * sopClass from RTPlanSOPClassVS (required)

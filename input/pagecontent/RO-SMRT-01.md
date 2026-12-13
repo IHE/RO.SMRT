@@ -2,7 +2,7 @@ This section corresponds to transaction [RO-YY] of the IHE-RO Technical Framewor
 
 ### Scope
 
-This transaction is used to send the patient fave photo from the ROIS to the TMS.
+This transaction is used to send the patient face photo from the ROIS to the TMS.
 
 ### Actors Roles
 
