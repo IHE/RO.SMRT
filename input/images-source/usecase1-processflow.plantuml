@@ -24,12 +24,12 @@ end
 == Treatment Planning ==
 TMS -[#a8a8a8]> TMS : Import, Approve Treatment Plan
 TMS -> ROIS : [[RO-SMRT-02.html Report Planning Artifacts Ready &#91;RO-SMRT-02&#93;]]
-ROIS -> OST : [[#ro-smrt-03{Volume 1 Section XX.1.2.6} Retrieve Planning Artifacts &#91;RO-SMRT-03&#93;]]
+ROIS -> OST : [[RO-SMRT-03.html Retrieve DICOM Artifacts &#91;RO-SMRT-03&#93;]]\n(planning artifacts)
 ...
 == Treatment Delivery Preparation ==
 TMS -[#a8a8a8]> TMS : Enrich Plan for Delivery,\nPrepare Sessions,\nApprove Treatment
 TMS -> ROIS : [[#ro-smrt-04{Volume 1 Section XX.1.2.7} Report Deliverable Plan Artifact Ready &#91;RO-SMRT-04&#93;]]
-ROIS -> OST : [[#ro-smrt-05{Volume 1 Section XX.1.2.8} Retrieve Deliverable Plan Artifact &#91;RO-SMRT-05&#93;]]
+ROIS -> OST : [[RO-SMRT-03.html Retrieve DICOM Artifacts &#91;RO-SMRT-03&#93;]]\n(deliverable plan artifact)
 ...
 == Treatment Delivery ==
 loop For each treatment session
@@ -44,7 +44,7 @@ loop For each treatment session
 ...
   TMS -[#a8a8a8]> TMS : Manage Treatment Session Delivery
   TMS -> ROIS : [[RO-SMRT-06.html Report Delivery Artifacts Ready &#91;RO-SMRT-06&#93;]]
-  ROIS -> OST : [[#ro-smrt-07{Volume 1 Section XX.1.2.10} Retrieve Delivery Artifacts &#91;RO-SMRT-07&#93;]]
+  ROIS -> OST : [[RO-SMRT-03.html Retrieve DICOM Artifacts &#91;RO-SMRT-03&#93;]]\n(delivery artifacts)
   ...
   ROIS -[#a8a8a8]> ROIS : Track Treatment Progress
   ||10||

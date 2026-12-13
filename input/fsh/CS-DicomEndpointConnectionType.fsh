@@ -7,5 +7,5 @@ Description: "Concepts describing the connection types for DICOM endpoints."
 * ^hierarchyMeaning = #is-a
 * ^content = #complete
 * ^count = 1
-* #dicom-dimse "DICOM DIMSE" "DICOM Message Service Element (DIMSE) communication."
+* #dicom-dimse "DICOM DIMSE" "DICOM Message Service Element (DIMSE) communication, used for C-MOVE and C-GET retrieval."
   

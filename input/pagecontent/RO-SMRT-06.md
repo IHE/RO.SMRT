@@ -6,8 +6,9 @@ Oncology Information System (ROIS) actors.
 
 The Report Delivery Artifacts Ready [RO-SMRT-06] transaction is used by the TMS to notify the ROIS
 that the delivery artifacts of a treatment session are available. The ROIS retrieves the DICOM
-delivery artifacts it needs from the Object Storage (OST) using Retrieve Delivery Artifacts
-[RO-SMRT-07]. PDF reports are embedded in the notification.
+delivery artifacts it needs from the Object Storage (OST) using
+[Retrieve DICOM Artifacts \[RO-SMRT-03\]](RO-SMRT-03.html). PDF reports are embedded in the
+notification.
 
 The transaction uses the SMRT [messaging framework](volume-1.html#messaging-framework) described in
 Volume 1 Section XX.4.1.3. This section defines only the requirements that are specific to this
@@ -138,8 +139,9 @@ Upon receipt of the message, the Receiver:
 - **SHALL** identify the patient using the identifiers in the Patient resource, which are
   synchronized through Patient Identity Management [ITI-30];
 - **MAY** retrieve the DICOM delivery artifacts it needs, for example the treatment records for
-  treatment progress tracking, from the OST using Retrieve Delivery Artifacts [RO-SMRT-07], based on
-  the UIDs and the Endpoint in the ImagingStudy resources;
+  treatment progress tracking, from the OST using
+  [Retrieve DICOM Artifacts \[RO-SMRT-03\]](RO-SMRT-03.html), based on the UIDs and the Endpoint in
+  the ImagingStudy resources;
 - **MAY** store the embedded PDF reports and make them available to users; and
 - **MAY** update its workflow state, such as the treatment progress of the treatment course,
   according to local policy.

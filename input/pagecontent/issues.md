@@ -153,6 +153,43 @@ Appointment Notification [RAD-48]? If so, how is the appointment identified?
 **Current position:** The message does not identify the treatment appointment. The ROIS tracks
 treatment progress based on the treatment records.
 
+<a name="SMRT_012"> </a>
+
+##### SMRT_012: Representation of DIMSE Endpoint Details
+
+[GitHub issue \#34](https://github.com/IHE/RO.SMRT/issues/34). Affects: the
+[Retrieval Mechanisms](RO-SMRT-03.html#retrieval-mechanisms) of
+[Retrieve DICOM Artifacts \[RO-SMRT-03\]](RO-SMRT-03.html), the
+[SMRT Endpoint Profile](StructureDefinition-smrt-endpoint.html), and the
+[Example DICOM Endpoint](Endpoint-DICOMEndpoint1.html).
+
+**Question:** How are the network parameters of the DICOM Application Entity of the OST, such as its
+AE Title, host name, and port, represented in the Endpoint resource that SMRT notifications reference
+for C-MOVE and C-GET?
+
+**Current position:** FHIR and IHE define no convention for DIMSE endpoints. The HL7 endpoint
+connection types cover only DICOMweb, so SMRT defines the connection type `dicom-dimse`. [RO-SMRT-03]
+states that the network parameters are agreed when the systems are configured. The example DICOM
+endpoint carries the AE Title in `Endpoint.name` and the host and port in `Endpoint.address` as
+`tcp://host:port`, which is not normative.
+
+<a name="SMRT_013"> </a>
+
+##### SMRT_013: OST Definition and Availability of Artifacts
+
+[GitHub issue \#35](https://github.com/IHE/RO.SMRT/issues/35). Affects:
+[Object Storage (OST)](volume-1.html#object-storage) in Volume 1 Section XX.1.1.3 and
+[Retrieve DICOM Artifacts \[RO-SMRT-03\]](RO-SMRT-03.html).
+
+**Question:** Should the SMRT OST actor be aligned with the Object Storage actor of the IHE-RO
+Treatment Delivery Workflow II (TDW-II) Profile, which provides short-term storage and retrieval of
+DICOM RT objects for the duration of a treatment course? How long do the DICOM artifacts referenced
+in SMRT notifications remain available for retrieval?
+
+**Current position:** Volume 1 describes the OST only as the actor that stores the DICOM artifacts
+that the TMS references in its notifications and provides them to the ROIS using [RO-SMRT-03]. The
+period during which the artifacts remain available is not defined.
+
 <a name="closed-issues"> </a>
 
 #### Closed Issues

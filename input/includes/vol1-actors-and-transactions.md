@@ -25,11 +25,9 @@ in other related profiles are shown in dotted lines.
 |         | Send Patient Face Photo [RO-SMRT-01]                | Initiator              | R           | [RO TF-2: 3.SMRT-01](./RO-SMRT-01.html)                               |
 |         | Appointment Notification [RAD-48]                   | Initiator              | R           | RAD TF-2: 4.48                                                        |
 |         | Report Planning Artifacts Ready [RO-SMRT-02]        | Responder              | R           | [RO TF-2: 3.SMRT-02](./RO-SMRT-02.html)                               |
-|         | Retrieve Planning Artifacts [RO-SMRT-03]            | Initiator              | R           | [RO TF-2: 3.SMRT-03](./RO-SMRT-03.html)                               |
+|         | Retrieve DICOM Artifacts [RO-SMRT-03]               | Initiator              | R           | [RO TF-2: 3.SMRT-03](./RO-SMRT-03.html)                               |
 |         | Report Deliverable Plan Artifact Ready [RO-SMRT-04] | Responder              | R           | [RO TF-2: 3.SMRT-04](./RO-SMRT-04.html)                               |
-|         | Retrieve Deliverable Plan Artifact [RO-SMRT-05]     | Initiator              | R           | [RO TF-2: 3.SMRT-05](./RO-SMRT-05.html)                               |
 |         | Report Delivery Artifacts Ready [RO-SMRT-06]        | Responder              | R           | [RO TF-2: 3.SMRT-06](./RO-SMRT-06.html)                               |
-|         | Retrieve Delivery Artifacts [RO-SMRT-07]            | Initiator              | R           | [RO TF-2: 3.SMRT-07](./RO-SMRT-07.html)                               |
 | TMS     | Patient Identity Management [ITI-30]                | Responder              | R           | [ITI TF-2: 3.30](https://profiles.ihe.net/ITI/TF/Volume2/ITI-30.html) |
 |         | Patient Encounter Management [ITI-31]               | Responder              | R           | [ITI TF-2: 3.31](https://profiles.ihe.net/ITI/TF/Volume2/ITI-31.html) |
 |         | Send Patient Face Photo [RO-SMRT-01]                | Responder              | R           | [RO TF-2: 3.SMRT-01](./RO-SMRT-01.html)                               |
@@ -37,9 +35,7 @@ in other related profiles are shown in dotted lines.
 |         | Report Planning Artifacts Ready [RO-SMRT-02]        | Initiator              | R           | [RO TF-2: 3.SMRT-02](./RO-SMRT-02.html)                               |
 |         | Report Deliverable Plan Artifact Ready [RO-SMRT-04] | Initiator              | R           | [RO TF-2: 3.SMRT-04](./RO-SMRT-04.html)                               |
 |         | Report Delivery Artifacts Ready [RO-SMRT-06]        | Initiator              | R           | [RO TF-2: 3.SMRT-06](./RO-SMRT-06.html)                               |
-| OST     | Retrieve Planning Artifacts [RO-SMRT-03]            | Responder              | R           | [RO TF-2: 3.SMRT-03](./RO-SMRT-03.html)                               |
-|         | Retrieve Deliverable Plan Artifact [RO-SMRT-05]     | Responder              | R           | [RO TF-2: 3.SMRT-05](./RO-SMRT-05.html)                               |
-|         | Retrieve Delivery Artifacts [RO-SMRT-07]            | Responder              | R           | [RO TF-2: 3.SMRT-07](./RO-SMRT-07.html)                               |
+| OST     | Retrieve DICOM Artifacts [RO-SMRT-03]               | Responder              | R           | [RO TF-2: 3.SMRT-03](./RO-SMRT-03.html)                               |
 {: .grid}
 
 <div markdown="1" class="stu-note">
@@ -122,7 +118,14 @@ FHIR Capability Statement for [TMS](CapabilityStatement-IHE.SMRT.tms.html)
 
 #### XX.1.1.3 Object Storage (OST)
 
-No specific descriptions or requirements.
+Within the context of the SMRT profile, the OST stores the DICOM artifacts that the TMS references
+in its notifications and provides them to the ROIS using Retrieve DICOM Artifacts [RO-SMRT-03].
+
+<div markdown="1" class="stu-note">
+Whether the OST is aligned with the Object Storage actor of the IHE-RO Treatment Delivery Workflow II
+(TDW-II) Profile, and how long the DICOM artifacts remain available for retrieval, is under review.
+See open issue [SMRT_013](issues.html#SMRT_013).
+</div>
 
 ### XX.1.2 Transaction Descriptions
 
@@ -196,11 +199,15 @@ For more details see the detailed [transaction description](RO-SMRT-02.html).
 
 <a name="ro-smrt-03"> </a>
 
-#### XX.1.2.6 Retrieve Planning Artifacts [RO-SMRT-03]
+#### XX.1.2.6 Retrieve DICOM Artifacts [RO-SMRT-03]
 
 Standard: DICOM
 
-This transaction is used by the ROIS to retrieve treatment planning artifacts from the OST.
+This transaction is used by the ROIS to retrieve DICOM artifacts from the OST that are referenced in
+the notifications of Report Planning Artifacts Ready [RO-SMRT-02], Report Deliverable Plan Artifact
+Ready [RO-SMRT-04], and Report Delivery Artifacts Ready [RO-SMRT-06]. The DICOM artifacts are
+retrieved using DICOM C-MOVE, DICOM C-GET, or DICOMweb WADO-RS. SMRT does not require a specific
+mechanism; the TMS and the ROIS agree on the mechanism when the systems are configured.
 
 For more details see the detailed [transaction description](RO-SMRT-03.html).
 
@@ -218,19 +225,9 @@ maintain the treatment workflow record and support treatment progress tracking.
 
 For more details see the detailed [transaction description](RO-SMRT-04.html).
 
-<a name="ro-smrt-05"> </a>
-
-#### XX.1.2.8 Retrieve Deliverable Plan Artifact [RO-SMRT-05]
-
-Standard: DICOM
-
-This transaction is used by the ROIS to retrieve the deliverable plan artifact from the OST.
-
-For more details see the detailed [transaction description](RO-SMRT-05.html).
-
 <a name="ro-smrt-06"> </a>
 
-#### XX.1.2.9 Report Delivery Artifacts Ready [RO-SMRT-06]
+#### XX.1.2.8 Report Delivery Artifacts Ready [RO-SMRT-06]
 
 Standard: FHIR
 
@@ -243,13 +240,3 @@ The notification enables the ROIS to retrieve the artifacts required to maintain
 workflow record and support treatment progress tracking.
 
 For more details see the detailed [transaction description](RO-SMRT-06.html).
-
-<a name="ro-smrt-07"> </a>
-
-#### XX.1.2.10 Retrieve Delivery Artifacts [RO-SMRT-07]
-
-Standard: DICOM
-
-This transaction is used by the ROIS to retrieve treatment delivery artifacts from the OST.
-
-For more details see the detailed RO-SMRT-07.html.
