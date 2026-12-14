@@ -162,7 +162,8 @@ This version of SMRT follows Option 1:
   next treatment fraction and the handling of partial, interrupted, and in-progress treatment.
 - The TMS reports actual treatment outcomes to the ROIS. The TMS does not wait for a ROIS response
   before preparing the next treatment session, so treatment can continue during ROIS or network
-  outages.
+  outages. Notifications that cannot be delivered during an outage are resent afterwards, as
+  described in [Section XX.4.1.3](#messaging-framework).
 
 Option 2A is under consideration and could be introduced as the profile is developed further and
 discussed in the SMRT committee. With Option 2A, the ROIS would also associate treatment
@@ -331,9 +332,29 @@ event occurs and sends it to the Receiver using the `$process-message` operation
 ##### Message Identity and Duplicates
 
 Following [FHIR messaging], each message has a unique `MessageHeader.id`, preferably a UUID, and
-`Bundle.timestamp` records when the message was sent. A Sender that resends a notification, for
-example after a timeout, reuses the `MessageHeader.id` with a new `Bundle.id`. The Receiver can use
-`MessageHeader.id` to recognize the duplicate and process the notification only once.
+`Bundle.timestamp` records when the message was sent. SMRT notifications belong to the FHIR message
+category *Notification*: a Sender that resends a notification reuses its `MessageHeader.id` with a
+new `Bundle.id` (see [reliable delivery]).
+
+The Receiver **SHOULD** recognize a resent notification by its `MessageHeader.id` and process each
+notification only once. It **SHOULD** keep the `MessageHeader.id` values of received notifications
+at least for the period during which the Sender resends undelivered notifications, as agreed when
+the systems are configured, and **SHOULD** declare this period in
+[`CapabilityStatement.messaging.reliableCache`]({{site.data.fhir.path}}capabilitystatement-definitions.html#CapabilityStatement.messaging.reliableCache).
+Processing the same DICOM artifacts again, for example when a later notification references a
+treatment record that has already been received, **SHOULD NOT** count delivered treatment twice. The
+Receiver can recognize DICOM artifacts by their SOP Instance UIDs.
+
+Notifications can arrive in a different order than they were created, for example when a
+notification is resent. The Receiver **SHOULD NOT** rely on the order of arrival, and **SHOULD** use
+the content of the notifications and of the referenced artifacts, such as the dates of treatment
+records, to determine the sequence of events.
+
+<div markdown="1" class="stu-note">
+Comparing dates recorded by different systems assumes that their clocks are synchronized. Whether
+SMRT requires time synchronization, for example using the IHE ITI Consistent Time Profile, is under
+review. See open issue [SMRT_015](issues.html#SMRT_015).
+</div>
 
 ##### Delivery and Error Handling
 
@@ -341,22 +362,37 @@ The Receiver responds to `$process-message` with an HTTP status code as defined 
 [`$process-message`] operation. For successful transactions, `200`, `202`, or `204` **SHALL** be used.
 A `200` or `204` response, indicating that the message was received and is processable, is preferred
 over `202`, which indicates only that the message was received. If an error occurs, an
-[OperationOutcome] **SHOULD** be returned with details of the error. Table XX.4.1.3-1 describes the
-Sender behavior for error responses.
+[OperationOutcome] **SHOULD** be returned with details of the error. The Sender **SHOULD** behave as
+described in Table XX.4.1.3-1.
 
 <p id="tXX.4.1.3-1" class="tableTitle"><strong>Table XX.4.1.3-1: Sender Behavior for Error Responses</strong></p>
 
 | HTTP status | Sender behavior |
 |-------------|-----------------|
+| No response, for example after a timeout or a connection failure | Resends the message |
 | `401` or `404`, with or without OperationOutcome | Does not resend the message until the error has been resolved |
 | `429`, with or without OperationOutcome | Resends the message at a reduced rate |
+| Other `4xx` codes, such as `400` or `422`, with or without OperationOutcome | Does not resend the unchanged message, and makes the failure visible to users or system administrators |
 | `500` or higher, with or without OperationOutcome | Can resend the message one or more times |
 {: .grid}
 
-Errors that occur after the Receiver has responded are handled outside this framework. Because an
-undelivered notification leaves the Receiver's view of the treatment incomplete, implementations
-typically make persistent delivery failures visible to users or system administrators. See also the
+The Sender **SHOULD** retain each notification until the Receiver has accepted it with a success
+status, and **SHOULD** resend undelivered notifications in the order in which they were created,
+including after an outage of the Receiver or of the network. Resent notifications keep their
+`MessageHeader.id`. The timeout, the retry intervals, and the period during which notifications are
+resent are set when the systems are configured. The Sender **SHOULD** make notifications that cannot
+be delivered within this period visible to users or system administrators, because an undelivered
+notification leaves the Receiver's view of the treatment incomplete.
+
+Errors that occur after the Receiver has responded are handled outside this framework. See also the
 FHIR messaging guidance on [reliable delivery].
+
+<div markdown="1" class="stu-note">
+How a Receiver detects and recovers notifications that were never delivered, for example when the
+Sender fails before it can resend them, is not yet defined. For the first phase of SMRT, manual
+reconciliation between the ROIS and the TMS is proposed. See open issue
+[SMRT_014](issues.html#SMRT_014).
+</div>
 
 ### XX.4.2 Use Cases
 

@@ -2,6 +2,12 @@
 
 ## XX.3 SMRT Required Actor Groupings
 
+<div markdown="1" class="stu-note">
+Whether the ROIS, the TMS, and the OST are required to be grouped with the Time Client of the IHE ITI
+[Consistent Time (CT)](https://profiles.ihe.net/ITI/TF/Volume1/ch-7.html) Profile is under review.
+See open issue [SMRT_015](issues.html#SMRT_015).
+</div>
+
 *Describe any requirements for actors in this profile to be grouped
 with other actors.*
 

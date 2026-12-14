@@ -190,6 +190,49 @@ in SMRT notifications remain available for retrieval?
 that the TMS references in its notifications and provides them to the ROIS using [RO-SMRT-03]. The
 period during which the artifacts remain available is not defined.
 
+<a name="SMRT_014"> </a>
+
+##### SMRT_014: Recovery of Missed Notifications
+
+[GitHub issue \#37](https://github.com/IHE/RO.SMRT/issues/37). Affects: the
+[messaging framework](volume-1.html#messaging-framework) in Volume 1 Section XX.4.1.3,
+[Treatment State Management and Authority](volume-1.html#treatment-state-management) in Volume 1
+Section XX.4.1.2, and the notifications of [RO-SMRT-02](RO-SMRT-02.html), [RO-SMRT-04], and
+[RO-SMRT-06](RO-SMRT-06.html).
+
+**Question:** How does the Receiver detect and recover notifications that were never delivered, for
+example when the Sender fails before it can resend a notification? Under Option 1, the ROIS learns
+about delivered treatment only from Report Delivery Artifacts Ready [RO-SMRT-06], so a notification
+that is lost for good leaves its view of treatment progress incomplete.
+
+**Current position:** The Sender retains and resends undelivered notifications and makes persistent
+delivery failures visible. For the first phase of SMRT, manual reconciliation is proposed: users
+compare the treatment progress in the ROIS with the TMS and resolve differences manually. Automated
+recovery, for example the ROIS querying the OST for treatment records using C-FIND or QIDO-RS, could
+be considered in a later phase.
+
+<a name="SMRT_015"> </a>
+
+##### SMRT_015: Time Synchronization Between the Actors
+
+[GitHub issue \#38](https://github.com/IHE/RO.SMRT/issues/38). Affects:
+[Required Actor Groupings](volume-1.html#required-groupings) in Volume 1 Section XX.3, the
+[messaging framework](volume-1.html#messaging-framework) in Volume 1 Section XX.4.1.3, and the
+[Security Considerations](volume-1.html#security-considerations) in Volume 1 Section XX.5.
+
+**Question:** Should the ROIS, the TMS, and the OST be required to synchronize their system clocks,
+for example by grouping with the Time Client of the IHE ITI
+[Consistent Time (CT)](https://profiles.ihe.net/ITI/TF/Volume1/ch-7.html) Profile using Maintain
+Time [ITI-1]?
+
+**Current position:** SMRT does not require time synchronization. However, SMRT compares times
+recorded by different systems, for example the appointment times scheduled by the ROIS through
+Appointment Notification [RAD-48] with the dates of the treatment records created during treatment
+sessions, and the Receiver of a notification uses the dates in notifications and artifacts to
+determine the sequence of events. The CT Profile synchronizes system clocks using NTP with a median
+error of less than 1 second, and it is already required for actors grouped with the ATNA Secure Node
+or Secure Application.
+
 <a name="closed-issues"> </a>
 
 #### Closed Issues
