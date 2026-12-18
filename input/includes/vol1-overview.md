@@ -19,6 +19,34 @@ and created the clinical encounter (utilizing the registration pathways describe
 prior to initiating any SMRT transactions. SMRT transactions then synchronize this pre-existing
 demographic and encounter baseline down to the specialized TMS actor.
 
+<a name="dicom-and-fhir"> </a>
+
+**Use of DICOM and FHIR**: SMRT deliberately combines DICOM for the treatment data with a lightweight
+use of FHIR messaging for notifications.
+
+Ideally, the TMS would report treatment progress to the ROIS as FHIR resources, such as the
+radiotherapy treatment summaries of the IHE-RO
+[Exchange of Radiotherapy Summaries (XRTS)](https://www.ihe.net/uploadedFiles/Documents/Radiation_Oncology/IHE_RO_Suppl_XRTS.pdf)
+Profile. This would require the ROIS to accept and store these FHIR resources. The data models of
+existing products that play the role of the ROIS, however, have grown around DICOM RT objects, and
+these products do not provide such an inbound FHIR interface. So that SMRT can be implemented in
+existing products within a reasonable time frame, SMRT divides the exchange as follows:
+
+- **DICOM** carries the treatment data, such as treatment plans and treatment records, which existing
+  products already store and process. The ROIS retrieves these DICOM artifacts from the OST using
+  [Retrieve DICOM Artifacts \[RO-SMRT-03\]](RO-SMRT-03.html).
+- **FHIR messaging** provides the notification channel. A notification informs the Receiver about an
+  event, such as the completion of a treatment session, and contains references to the DICOM
+  artifacts together with the context needed to process them, such as the patient. See the
+  [messaging framework](#messaging-framework) in Section XX.4.1.3.
+
+**SMRT does not require a FHIR server.** Implementers do not need to implement a general-purpose FHIR
+RESTful API that supports interactions such as `read`, `search`, `create`, or `update`. An actor that
+receives SMRT notifications only provides an HTTP endpoint for the FHIR [`$process-message`]
+operation, and an actor that sends notifications only sends HTTP requests to that endpoint. The
+Receiver uses the FHIR resources of a notification only to process it: it does not need to store them
+or make them available for later queries.
+
 <a name="radiotherapy-treatment-concepts"> </a>
 
 #### XX.4.1.1 Radiotherapy Treatment Concepts
