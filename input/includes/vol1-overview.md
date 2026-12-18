@@ -1,8 +1,8 @@
 <a name="overview"> </a>
 
-## XX.4 Shared Managament of Radiation Treatments Overview
+## XX.4 Shared Management of Radiation Treatments Overview
 
-The Shared Managament of Radiation Treatments (SMRT) Profile [pronounced 'smart'] defines the
+The Shared Management of Radiation Treatments (SMRT) Profile [pronounced 'smart'] defines the
 transactions and content specifications necessary to connect any device-specific Treatment
 Management System (TMS) with a single departmental Radiation Oncology Information System (ROIS).
 
