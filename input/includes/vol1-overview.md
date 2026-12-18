@@ -19,26 +19,32 @@ and created the clinical encounter (utilizing the registration pathways describe
 prior to initiating any SMRT transactions. SMRT transactions then synchronize this pre-existing
 demographic and encounter baseline down to the specialized TMS actor.
 
-<a name="dicom-and-fhir"> </a>
+<a name="hybrid-approach"> </a>
 
-**Use of DICOM and FHIR**: SMRT deliberately combines DICOM for the treatment data with a lightweight
-use of FHIR messaging for notifications.
+**Use of HL7 V2, DICOM, and FHIR**: So that SMRT can be implemented in existing products within a
+reasonable time frame, SMRT reuses the interfaces that these products already support and adds a
+lightweight use of FHIR messaging only where no suitable interface exists:
+
+- **HL7 V2** carries patient demographics, encounters, and treatment appointments, using the ADT and
+  SIU messages of the IHE transactions Patient Identity Management [ITI-30], Patient Encounter
+  Management [ITI-31], and Appointment Notification [RAD-48]. Products in radiation oncology
+  departments commonly support these interfaces, for example to receive patient information from a
+  Hospital Information System (HIS).
+- **DICOM** carries the treatment data, such as treatment plans and treatment records, which existing
+  products already store and process. The ROIS retrieves these DICOM artifacts from the OST using
+  [Retrieve DICOM Artifacts \[RO-SMRT-03\]](RO-SMRT-03.html).
+- **FHIR messaging** provides the notification channel for events that have no suitable HL7 V2 or
+  DICOM equivalent, such as the completion of a treatment session. A notification contains
+  references to the DICOM artifacts together with the context needed to process them, such as the
+  patient. See the [messaging framework](#messaging-framework) in Section XX.4.1.3.
 
 Ideally, the TMS would report treatment progress to the ROIS as FHIR resources, such as the
 radiotherapy treatment summaries of the IHE-RO
 [Exchange of Radiotherapy Summaries (XRTS)](https://www.ihe.net/uploadedFiles/Documents/Radiation_Oncology/IHE_RO_Suppl_XRTS.pdf)
 Profile. This would require the ROIS to accept and store these FHIR resources. The data models of
 existing products that play the role of the ROIS, however, have grown around DICOM RT objects, and
-these products do not provide such an inbound FHIR interface. So that SMRT can be implemented in
-existing products within a reasonable time frame, SMRT divides the exchange as follows:
-
-- **DICOM** carries the treatment data, such as treatment plans and treatment records, which existing
-  products already store and process. The ROIS retrieves these DICOM artifacts from the OST using
-  [Retrieve DICOM Artifacts \[RO-SMRT-03\]](RO-SMRT-03.html).
-- **FHIR messaging** provides the notification channel. A notification informs the Receiver about an
-  event, such as the completion of a treatment session, and contains references to the DICOM
-  artifacts together with the context needed to process them, such as the patient. See the
-  [messaging framework](#messaging-framework) in Section XX.4.1.3.
+these products do not provide such an inbound FHIR interface. SMRT therefore conveys the treatment
+data as DICOM and uses FHIR only to notify the ROIS about it.
 
 **SMRT does not require a FHIR server.** Implementers do not need to implement a general-purpose FHIR
 RESTful API that supports interactions such as `read`, `search`, `create`, or `update`. An actor that
