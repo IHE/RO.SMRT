@@ -1,5 +1,5 @@
 
-The Shared Managament of Radiation Treatments (SMRT) Profile defines the workflow and content necessary to connect any machine-integrated Treatment Planning and Management System (TPMS) with a departmental Radiation Oncology Information System (ROIS).
+The Shared Management of Radiation Treatments (SMRT) Profile defines the workflow and content necessary to connect any machine-integrated Treatment Management System (TMS) with a departmental Radiation Oncology Information System (ROIS). The ecosystem of such a treatment machine can also include a fully integrated treatment planning system that is tailored to the capabilities of that machine; SMRT, however, mainly addresses the management of the treatment.
 
 SMRT combines DICOM for the treatment data with a lightweight use of FHIR messaging for notifications. Implementing SMRT does not require a FHIR server: the actors only send and receive FHIR messages using the `$process-message` operation. See [Use of DICOM and FHIR](volume-1.html#dicom-and-fhir) for the background.
 
