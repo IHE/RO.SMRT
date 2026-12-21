@@ -1,12 +1,12 @@
 <a name="overview"> </a>
 
-## XX.4 Shared Management of Radiation Treatments Overview
+### XX.4 Shared Management of Radiation Treatments Overview
 
 The Shared Management of Radiation Treatments (SMRT) Profile [pronounced 'smart'] defines the
 transactions and content specifications necessary to connect any device-specific Treatment
 Management System (TMS) with a single departmental Radiation Oncology Information System (ROIS).
 
-### XX.4.1 Concepts
+#### XX.4.1 Concepts
 
 The SMRT profile operates within the broader context of a radiation oncology treatment center.
 It is expected that the Radiation Oncology Information System (ROIS) functions as the central
@@ -55,7 +55,7 @@ or make them available for later queries.
 
 <a name="radiotherapy-treatment-concepts"> </a>
 
-#### XX.4.1.1 Radiotherapy Treatment Concepts
+##### XX.4.1.1 Radiotherapy Treatment Concepts
 
 The ROIS and the TMS exchange information about the same radiotherapy treatment from different
 perspectives: the ROIS manages the overall treatment and its schedule, and the TMS manages the
@@ -76,7 +76,7 @@ described for completeness, so that SMRT uses a consistent terminology as its sc
 </figure>
 <br clear="all"/>
 
-##### Intent and Prescription
+###### Intent and Prescription
 
 The physician intent is the radiation oncologist's high-level description of the treatment. It can
 be refined by prescriptions in up to two further levels: a high-level prescription derived from the
@@ -86,14 +86,14 @@ always used; whether and how they are used varies between sites and clinical pra
 
 The exchange of physician intent and prescriptions is not within the scope of SMRT.
 
-##### Treatment Course Structure
+###### Treatment Course Structure
 
 A treatment course covers all radiotherapy for a defined tumor or group of tumors and is divided into
 one or more treatment phases. Each treatment phase is implemented by one or more treatment plans, and
 each treatment plan is delivered as a series of treatment fractions. Treatment phases allow fractions
 and dose to be counted continuously when a treatment plan is revised during a phase.
 
-##### Scheduling and Delivery
+###### Scheduling and Delivery
 
 A treatment appointment schedules a treatment session. During a treatment session, one or more
 treatment fractions, possibly of different treatment plans, are delivered, and the delivery is
@@ -102,7 +102,7 @@ delivered in a later treatment session under the same fraction number, so the nu
 sessions can exceed the number of fractions. Treatment progress compares the delivered treatment with
 the physician intent or prescriptions.
 
-##### Approvals
+###### Approvals
 
 SMRT distinguishes three approvals: physician intent approval, plan approval, and treatment approval,
 which is the clinical authorization to deliver a treatment plan.
@@ -113,7 +113,7 @@ actor records each approval, and how approvals are communicated between the ROIS
 yet agreed. See open issue [SMRT_001](issues.html#SMRT_001).
 </div>
 
-##### Example
+###### Example
 
 The following synthetic example illustrates these concepts:
 
@@ -133,7 +133,7 @@ The following synthetic example illustrates these concepts:
 
 <a name="smrt-glossary"> </a>
 
-##### Glossary
+###### Glossary
 
 The following terms are used in this profile. They are also proposed for the IHE Technical
 Frameworks General Introduction glossary in [Changes to Other IHE Specifications](other.html).
@@ -144,14 +144,14 @@ Frameworks General Introduction glossary in [Changes to Other IHE Specifications
 
 <a name="treatment-state-management"> </a>
 
-#### XX.4.1.2 Treatment State Management and Authority
+##### XX.4.1.2 Treatment State Management and Authority
 
 SMRT supports the shared management of radiation treatments. The ROIS and the TMS each remain
 authoritative for the part of the treatment state they manage, and no single actor controls the
 complete treatment lifecycle. This section summarizes the options considered for distributing this
 authority and the approach taken by this version of the profile.
 
-##### Types of Treatment State
+###### Types of Treatment State
 
 The treatment state shared between the ROIS and the TMS is not a single object. It consists of four
 distinct types, each with a different natural owner:
@@ -170,7 +170,7 @@ The options differ mainly in one question: after the TMS reports a treatment out
 need to interact with the TMS before the TMS prepares or delivers the next scheduled treatment
 session?
 
-##### Options Considered
+###### Options Considered
 
 <p id="tXX.4.1.2-2" class="tableTitle"><strong>Table XX.4.1.2-2: Treatment State Management Options</strong></p>
 
@@ -186,7 +186,7 @@ the coupling between the actors and the dependence on ROIS availability. With Op
 treatment session depends on a ROIS interaction, and the actors also have to handle retries,
 duplicate or lost messages, outdated state, and recovery after communication loss.
 
-##### Approach in This Version
+###### Approach in This Version
 
 This version of SMRT follows Option 1:
 
@@ -218,7 +218,7 @@ moving treatment to another treatment device or TMS, is welcome. See open issue
 
 <a name="messaging-framework"> </a>
 
-#### XX.4.1.3 Messaging Framework
+##### XX.4.1.3 Messaging Framework
 
 SMRT uses a lightweight FHIR messaging framework for notifications that have no suitable HL7 v2 or
 DICOM equivalent, such as reporting that planning or delivery artifacts are ready. The framework is
@@ -240,7 +240,7 @@ This section describes the structure that all SMRT notification messages share. 
 that uses this framework defines its specific message, including its event code and focus resources,
 by further constraining the base SMRT message profiles.
 
-##### Relationship to Da Vinci Unsolicited Notifications
+###### Relationship to Da Vinci Unsolicited Notifications
 
 Da Vinci Unsolicited Notifications addresses notifications between organizations, such as hospitals,
 health plans, and intermediaries, that know little about each other. Its messages therefore carry
@@ -261,7 +261,7 @@ radiation oncology department, which leads to the following differences:
   Artifacts [RO-SMRT-03] rather than through FHIR RESTful searches.
 - SMRT is an international profile and does not depend on US Core or other realm-specific profiles.
 
-##### Preconditions and Assumptions
+###### Preconditions and Assumptions
 
 - An event in the Sender triggers the notification.
 - Each notification concerns a single patient.
@@ -270,7 +270,7 @@ radiation oncology department, which leads to the following differences:
 - The Sender knows the Receiver's `$process-message` endpoint by configuration, as described below.
 - System-level trust and secure transport are established between the actors (see Section XX.5).
 
-##### Endpoint Configuration
+###### Endpoint Configuration
 
 SMRT notifications are unsolicited: the Receiver does not subscribe to notifications at run time.
 Instead, each Sender is configured with the `$process-message` endpoint of each Receiver and with the
@@ -293,7 +293,7 @@ not used. They let a Receiver register for notifications at run time, which is n
 communicating systems are known by configuration. A future version could add subscriptions as an
 alternative if dynamic registration becomes necessary.
 
-##### SMRT Notification Message
+###### SMRT Notification Message
 
 Every SMRT notification is a [FHIR message Bundle] (`Bundle.type` = `message`) whose first entry is a
 [MessageHeader]. Figure XX.4.1.3-1 shows the general structure.
@@ -324,7 +324,7 @@ references to or from the MessageHeader. Senders include only data that is relev
 triggering event. See the [Example Planning Artifacts Ready Notification](Bundle-PlanningArtifactsReadyNotification1.html)
 for a complete message.
 
-##### Defining Transaction-Specific Messages
+###### Defining Transaction-Specific Messages
 
 The base [SMRT Notifications Bundle Profile](StructureDefinition-notifications-bundle.html) and
 [SMRT Notifications MessageHeader Profile](StructureDefinition-notifications-messageheader.html)
@@ -342,7 +342,7 @@ content, but they are not yet fully supported by implementations and validation 
 cannot enforce resources that are reached only through reverse links, such as a resource that
 references a focus resource.
 
-##### Sending Notifications
+###### Sending Notifications
 
 As shown in Figure XX.4.1.3-2, the Sender creates the SMRT notification message when the triggering
 event occurs and sends it to the Receiver using the `$process-message` operation:
@@ -363,7 +363,7 @@ event occurs and sends it to the Receiver using the `$process-message` operation
   Receiver needs. The Receiver retrieves additional artifacts, such as the referenced DICOM objects,
   using Retrieve DICOM Artifacts [RO-SMRT-03].
 
-##### Message Identity and Duplicates
+###### Message Identity and Duplicates
 
 Following [FHIR messaging], each message has a unique `MessageHeader.id`, preferably a UUID, and
 `Bundle.timestamp` records when the message was sent. SMRT notifications belong to the FHIR message
@@ -390,7 +390,7 @@ SMRT requires time synchronization, for example using the IHE ITI Consistent Tim
 review. See open issue [SMRT_015](issues.html#SMRT_015).
 </div>
 
-##### Delivery and Error Handling
+###### Delivery and Error Handling
 
 The Receiver responds to `$process-message` with an HTTP status code as defined for the
 [`$process-message`] operation. For successful transactions, `200`, `202`, or `204` **SHALL** be used.
@@ -428,15 +428,15 @@ reconciliation between the ROIS and the TMS is proposed. See open issue
 [SMRT_014](issues.html#SMRT_014).
 </div>
 
-### XX.4.2 Use Cases
+#### XX.4.2 Use Cases
 
-#### XX.4.2.1 Use Case \#1: Shared Management of Treatment
+##### XX.4.2.1 Use Case \#1: Shared Management of Treatment
 
 This use case describes how clinical staff can use a single departmental Radiation Oncology
 Information System (ROIS) to schedule, review, and track the treatment progress of a therapy
 session conducted on a standalone treatment device.
 
-##### XX.4.2.1.1 Shared Management of Treatment Use Case Description
+###### XX.4.2.1.1 Shared Management of Treatment Use Case Description
 
 to establish a clinically acceptable integration workflow between a standalone treatment device
 and a departmental ROIS. This baseline workflow focuses on the exchange of patient demographics,
@@ -445,7 +445,7 @@ information is not within the scope of SMRT.
 
 The formal behavioral requirements and core responsibilities for the ROIS and TMS actors are detailed in Section XX.1.1.1 and Section XX.1.1.2 respectively. In this use case, the departmental ROIS manages the overall patient clinical journey, while the specialized TMS manages treatment planning and delivery, feeding status updates and treatment-related artifacts back to the ROIS to maintain a centralized patient record.
 
-##### XX.4.2.1.2 Shared Management of Treatment Process Flow
+###### XX.4.2.1.2 Shared Management of Treatment Process Flow
 
 <figure id="figure-usecase1-processflow">
 {% include usecase1-processflow.svg %}
@@ -490,72 +490,3 @@ managed by the TMS.
 about all treatment artifacts which are ready for retrieval. 
 - The ROIS retrieves, from the OST, the artifacts (e.g., RT Record) which are required for
 treatment progress tracking.
-
-
-<a name="security-considerations"> </a>
-
-#### XX.4.2.2 Use Case \#2: Regular Treatment
-
-One or two sentence simple description of this particular use
-case.
-
-Note that Section XX.4.2.1 repeats in its entirety for additional use
-cases (replicate as Section XX.4.2.2, XX.4.2.3, etc.).
-
-##### XX.4.2.2.1 simple name Use Case Description
-
-Describe the key use cases addressed by the profile. Limit to a
-maximum of one page of text or consider an appendix.
-
-##### XX.4.2.2.2 simple name Process Flow
-
-Diagram and describe the process flow(s) covered by this profile in
-order to satisfy the use cases. Demonstrate how the profile transactions
-are combined/sequenced. To provide context and demonstrate how the
-profile interacts with other profiles, feel free to include transactions
-and events that are "external" to this profile (using appropriate
-notation.)
-
-The set of process flows will typically be exemplary, not exhaustive
-(i.e., it will address all the use cases, but will not show all possible
-combinations of actors, or all possible sequencing of transactions).
-
-If there are detailed behavioral rules that apply to a specific process
-flow or multiple process flows, an appendix may be added as needed.
-
-The roles at the top of the swimlane diagram should correspond to
-actor names, include the profile acronym:actor name if referencing an
-actor from a different profile.
-
-Modify the following "Swimlane Diagram". You can use plantuml or mermaid. see details on [using mermaid in the IG publisher](https://build.fhir.org/ig/FHIR/ig-guidance/diagrams-mermaid.html). Mermaid [user guide online](https://mermaid.js.org/intro/getting-started.html).  Plantuml seems more stable, and does support clickable links on artifacts. Goto [plantuml.com](http://plantuml.com) for an online tool to draft plantuml files.
-
-<figure>
-{% include usecase2-processflow.svg %}
-<figcaption><strong>XX.4.2.2-1: Basic Process Flow in SMRT Profile</strong></figcaption>
-</figure>
-<br clear="all"/>
-
-If process flow "swimlane" diagrams require additional explanation
-to clarify conditional flows, or flow variations need to be described
-where alternate systems may be playing different actor roles, document
-those conditional flows here.
-
-Delete the material below if this is a workflow or transport
-profile. Delete the material above if this profile is a content module
-only profile.
-
-**Pre-conditions**:
-
-Very briefly (typically one sentence) describe the conditions or
-timing when this content module would be used.
-
-**Main Flow**:
-
-Typically in an enumerated list, describe the clinical workflow
-when, where, and how this content module would be used.
-
-**Post-conditions:**
-
-Very briefly (typically one sentence) describe the state of the
-clinical scenario after this content module has been created including
-examples of potential next steps.

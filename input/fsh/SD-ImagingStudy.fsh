@@ -6,7 +6,7 @@ Description: "The SMRT ImagingStudy Profile defines expectations for the FHIR Im
 * ^status = #active
 * id 1.. MS
 * identifier 1..* MS
-* identifier ^slicing.discriminator.type = #pattern
+* identifier ^slicing.discriminator.type = #value
 * identifier ^slicing.discriminator.path = "type"
 * identifier ^slicing.rules = #open
 * identifier contains StudyUID 1..1 MS

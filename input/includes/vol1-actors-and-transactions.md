@@ -1,6 +1,6 @@
 <a name="actors-and-transactions"> </a>
 
-## 1:XX.1 SMRT Actors, Transactions, and Content Modules
+### 1:XX.1 SMRT Actors, Transactions, and Content Modules
 
 This section defines the actors, transactions, and/or content modules in this profile. General
 definitions of actors are given in the Technical Frameworks General Introduction [Appendix A](https://profiles.ihe.net/GeneralIntro/ch-A.html).
@@ -26,14 +26,14 @@ in other related profiles are shown in dotted lines.
 |         | Appointment Notification [RAD-48]                   | Initiator              | R           | RAD TF-2: 4.48                                                        |
 |         | Report Planning Artifacts Ready [RO-SMRT-02]        | Responder              | R           | [RO TF-2: 3.SMRT-02](./RO-SMRT-02.html)                               |
 |         | Retrieve DICOM Artifacts [RO-SMRT-03]               | Initiator              | R           | [RO TF-2: 3.SMRT-03](./RO-SMRT-03.html)                               |
-|         | Report Deliverable Plan Artifact Ready [RO-SMRT-04] | Responder              | R           | [RO TF-2: 3.SMRT-04](./RO-SMRT-04.html)                               |
+|         | Report Deliverable Plan Artifact Ready [RO-SMRT-04] | Responder              | R           | RO TF-2: 3.SMRT-04                                                    |
 |         | Report Delivery Artifacts Ready [RO-SMRT-06]        | Responder              | R           | [RO TF-2: 3.SMRT-06](./RO-SMRT-06.html)                               |
 | TMS     | Patient Identity Management [ITI-30]                | Responder              | R           | [ITI TF-2: 3.30](https://profiles.ihe.net/ITI/TF/Volume2/ITI-30.html) |
 |         | Patient Encounter Management [ITI-31]               | Responder              | R           | [ITI TF-2: 3.31](https://profiles.ihe.net/ITI/TF/Volume2/ITI-31.html) |
 |         | Send Patient Face Photo [RO-SMRT-01]                | Responder              | R           | [RO TF-2: 3.SMRT-01](./RO-SMRT-01.html)                               |
 |         | Appointment Notification [RAD-48]                   | Responder              | R           | RAD TF-2: 4.48                                                        |
 |         | Report Planning Artifacts Ready [RO-SMRT-02]        | Initiator              | R           | [RO TF-2: 3.SMRT-02](./RO-SMRT-02.html)                               |
-|         | Report Deliverable Plan Artifact Ready [RO-SMRT-04] | Initiator              | R           | [RO TF-2: 3.SMRT-04](./RO-SMRT-04.html)                               |
+|         | Report Deliverable Plan Artifact Ready [RO-SMRT-04] | Initiator              | R           | RO TF-2: 3.SMRT-04                                                    |
 |         | Report Delivery Artifacts Ready [RO-SMRT-06]        | Initiator              | R           | [RO TF-2: 3.SMRT-06](./RO-SMRT-06.html)                               |
 | OST     | Retrieve DICOM Artifacts [RO-SMRT-03]               | Responder              | R           | [RO TF-2: 3.SMRT-03](./RO-SMRT-03.html)                               |
 {: .grid}
@@ -46,12 +46,12 @@ in other related profiles are shown in dotted lines.
   Use Case \#1, is under review. See open issue [SMRT_004](issues.html#SMRT_004).
 </div>
 
-### XX.1.1 Actors
+#### XX.1.1 Actors
 The actors in this profile are described in more detail in the sections below.
 
 <a name="radiation-oncology-information-system"> </a>
 
-#### XX.1.1.1 Radiation Oncology Information System (ROIS)
+##### XX.1.1.1 Radiation Oncology Information System (ROIS)
 
 Within the context of the SMRT profile, the ROIS serves as the system of record for the radiation
 therapy treatment workflow. It provides the clinical, scheduling, and administrative information
@@ -93,7 +93,7 @@ FHIR Capability Statement for [ROIS](CapabilityStatement-IHE.SMRT.rois.html)
 
 <a name="treatment-management-system"> </a>
 
-#### XX.1.1.2 Treatment Management System (TMS)
+##### XX.1.1.2 Treatment Management System (TMS)
 
 Within the context of the SMRT profile, the TMS coordinates treatment delivery execution and
 maintains the information required to prepare, manage, and document the delivery of treatment
@@ -116,7 +116,7 @@ FHIR Capability Statement for [TMS](CapabilityStatement-IHE.SMRT.tms.html)
 
 <a name="object-storage"> </a>
 
-#### XX.1.1.3 Object Storage (OST)
+##### XX.1.1.3 Object Storage (OST)
 
 Within the context of the SMRT profile, the OST stores the DICOM artifacts that the TMS references
 in its notifications and provides them to the ROIS using Retrieve DICOM Artifacts [RO-SMRT-03].
@@ -127,7 +127,7 @@ Whether the OST is aligned with the Object Storage actor of the IHE-RO Treatment
 See open issue [SMRT_013](issues.html#SMRT_013).
 </div>
 
-### XX.1.2 Transaction Descriptions
+#### XX.1.2 Transaction Descriptions
 
 The transactions in this profile are summarized in the sections below.
 
@@ -136,7 +136,7 @@ transactions using HL7 V2, HL7 FHIR, and DICOM standards.
 
 <a name="iti-30"> </a>
 
-#### XX.1.2.1 Patient Identity Management [ITI-30]
+##### XX.1.2.1 Patient Identity Management [ITI-30]
 
 Standard: HL7 V2
 
@@ -147,7 +147,7 @@ For more details see [ITI-30](https://profiles.ihe.net/ITI/TF/Volume2/ITI-30.htm
 
 <a name="iti-31"> </a>
 
-#### XX.1.2.2 Patient Encounter Management [ITI-31]
+##### XX.1.2.2 Patient Encounter Management [ITI-31]
 
 Standard: HL7 V2
 
@@ -158,7 +158,7 @@ For more details see [ITI-31](https://profiles.ihe.net/ITI/TF/Volume2/ITI-31.htm
 
 <a name="rad-48"> </a>
 
-#### XX.1.2.3 Appointment Notification [RAD-48]
+##### XX.1.2.3 Appointment Notification [RAD-48]
 
 Standard: HL7 V2
 
@@ -169,7 +169,7 @@ For more details see [RAD TF-2](https://www.ihe.net/uploadedFiles/Documents/Radi
 
 <a name="ro-smrt-01"> </a>
 
-#### XX.1.2.4 Send Patient Face Photo [RO-SMRT-01]
+##### XX.1.2.4 Send Patient Face Photo [RO-SMRT-01]
 
 Standard: FHIR
 
@@ -182,7 +182,7 @@ For more details see the detailed [transaction description](RO-SMRT-01.html).
 
 <a name="ro-smrt-02"> </a>
 
-#### XX.1.2.5 Report Planning Artifacts Ready [RO-SMRT-02]
+##### XX.1.2.5 Report Planning Artifacts Ready [RO-SMRT-02]
 
 Standard: FHIR
 
@@ -199,7 +199,7 @@ For more details see the detailed [transaction description](RO-SMRT-02.html).
 
 <a name="ro-smrt-03"> </a>
 
-#### XX.1.2.6 Retrieve DICOM Artifacts [RO-SMRT-03]
+##### XX.1.2.6 Retrieve DICOM Artifacts [RO-SMRT-03]
 
 Standard: DICOM
 
@@ -213,7 +213,7 @@ For more details see the detailed [transaction description](RO-SMRT-03.html).
 
 <a name="ro-smrt-04"> </a>
 
-#### XX.1.2.7 Report Deliverable Plan Artifact Ready [RO-SMRT-04]
+##### XX.1.2.7 Report Deliverable Plan Artifact Ready [RO-SMRT-04]
 
 Standard: FHIR
 
@@ -223,11 +223,11 @@ enriched with treatment delivery parameters, such as patient setup information a
 tolerance tables. The notification enables the ROIS to retrieve the artifact required to 
 maintain the treatment workflow record and support treatment progress tracking.
 
-For more details see the detailed [transaction description](RO-SMRT-04.html).
+The detailed transaction description is not yet available.
 
 <a name="ro-smrt-06"> </a>
 
-#### XX.1.2.8 Report Delivery Artifacts Ready [RO-SMRT-06]
+##### XX.1.2.8 Report Delivery Artifacts Ready [RO-SMRT-06]
 
 Standard: FHIR
 

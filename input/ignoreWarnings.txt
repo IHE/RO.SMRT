@@ -3,4 +3,20 @@
 # IHE valueset that is not yet a real valueset
 Code System URI 'urn:ihe:event-type-code' is unknown so the code cannot be validated
 
+# Inherited from the FHIR R4 core ImagingStudy resource: ImagingStudy.procedureCode is bound to the
+# RSNA RadLex Playbook, which is not published as a FHIR ValueSet. SMRT does not use procedureCode.
+A definition could not be found for Canonical URL 'http://www.rsna.org/RadLex_Playbook.aspx'
 
+# Inherited from the FHIR R4 core ImagingStudy resource: ImagingStudy.series.instance.sopClass is bound
+# to DICOM PS3.4 Table B.5-1, which is not published as a FHIR ValueSet (also suppressed by IHE RAD MADO).
+# The SMRT ImagingStudy profiles bind sopClass to SMRT SOP Class ValueSets for each artifact type.
+A definition could not be found for Canonical URL 'http://dicom.nema.org/medical/dicom/current/output/chtml/part04/sect_B.5.html#table_B.5-1'
+ValueSet 'http://dicom.nema.org/medical/dicom/current/output/chtml/part04/sect_B.5.html#table_B.5-1' not found
+
+# Inherited from the FHIR R4 core ImagingStudy resource: ImagingStudy.series.performer.function is
+# bound to an experimental ValueSet. SMRT does not use series.performer.
+The definition for the element 'ImagingStudy.series.performer.function' binds to the value set 'http://hl7.org/fhir/ValueSet/series-performer-function|4.0.1' which is experimental%
+
+# By design: the Notifications Bundle Profile slices only the MessageHeader and Patient entries. The
+# focus and supporting resources are constrained through the transaction-specific MessageHeader profiles.
+This element does not match any known slice defined in the profile https://profiles.ihe.net/RO/SMRT/StructureDefinition/notifications-bundle%

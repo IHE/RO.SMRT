@@ -3,6 +3,7 @@ Id: plan-approval-activity-codesystem
 Title: "Plan Approval Activity Codesystem"
 Description: "Concepts describing the activities related to plan approval."
 * ^status = #active
+* ^experimental = false
 * ^caseSensitive = true
 * ^hierarchyMeaning = #is-a
 * ^content = #complete
