@@ -157,6 +157,14 @@ The body of the request is the message Bundle. See the
 [messaging framework](volume-1.html#messaging-framework) (Volume 1 Section XX.4.1.3) for endpoint
 configuration, message identity, and error handling.
 
+### CapabilityStatement Resource
+
+The Sender and the Receiver of this transaction are described in the requirements
+CapabilityStatements for the [TMS](CapabilityStatement-IHE.SMRT.TreatmentManagementSystem.html) and the
+[ROIS](CapabilityStatement-IHE.SMRT.RadiationOncologyInformationSystem.html). The Receiver **SHOULD** publish a CapabilityStatement
+at `GET [base]/metadata`, as described in
+[CapabilityStatements](volume-1.html#capability-statements) (Volume 1 Section XX.4.1.3).
+
 ### Security Considerations
 
 See [SMRT Security Considerations](volume-1.html#security-considerations)

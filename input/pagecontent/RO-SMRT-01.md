@@ -58,10 +58,11 @@ The roles in this transaction are defined in the following table and may be play
 
 ### CapabilityStatement Resource
 
-Requesters and Responders implementing this transaction SHALL provide a `CapabilityStatement` Resource as described in [ITI TF-2: Appendix Z.3](https://profiles.ihe.net/ITI/TF/Volume2/ch-Z.html#z.3-capabilitystatement-resource) indicating the transaction has been implemented. 
-
-* Requirements CapabilityStatement for [TMS](CapabilityStatement-IHE.SMRT.tms.html)
-* Requirements CapabilityStatement for [ROIS](CapabilityStatement-IHE.SMRT.rois.html)
+This transaction is not yet defined. Once it is defined, the Sender and the Receiver are described in
+the requirements CapabilityStatements for the [ROIS](CapabilityStatement-IHE.SMRT.RadiationOncologyInformationSystem.html) and the
+[TMS](CapabilityStatement-IHE.SMRT.TreatmentManagementSystem.html). The Receiver **SHOULD** publish a CapabilityStatement at
+`GET [base]/metadata`, as described in [CapabilityStatements](volume-1.html#capability-statements)
+(Volume 1 Section XX.4.1.3).
 
 ### Security Considerations
 

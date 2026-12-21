@@ -89,7 +89,7 @@ delivery.
 * **Centralized Progress Tracking**: The ROIS provides clinical users with a department-level view
 of scheduling, planning and delivery progress, and treatment history.
 
-FHIR Capability Statement for [ROIS](CapabilityStatement-IHE.SMRT.rois.html)
+FHIR Capability Statement for [ROIS](CapabilityStatement-IHE.SMRT.RadiationOncologyInformationSystem.html)
 
 <a name="treatment-management-system"> </a>
 
@@ -112,7 +112,7 @@ activities associated with treatment sessions.
 * **Treatment Delivery Documentation**: The TMS maintains treatment delivery records and other
 treatment delivery artifacts.
 
-FHIR Capability Statement for [TMS](CapabilityStatement-IHE.SMRT.tms.html)
+FHIR Capability Statement for [TMS](CapabilityStatement-IHE.SMRT.TreatmentManagementSystem.html)
 
 <a name="object-storage"> </a>
 

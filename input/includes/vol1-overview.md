@@ -49,9 +49,11 @@ data as DICOM and uses FHIR only to notify the ROIS about it.
 **SMRT does not require a FHIR server.** Implementers do not need to implement a general-purpose FHIR
 RESTful API that supports interactions such as `read`, `search`, `create`, or `update`. An actor that
 receives SMRT notifications only provides an HTTP endpoint for the FHIR [`$process-message`]
-operation, and an actor that sends notifications only sends HTTP requests to that endpoint. The
-Receiver uses the FHIR resources of a notification only to process it: it does not need to store them
-or make them available for later queries.
+operation, and is recommended to also return a static CapabilityStatement that describes this
+endpoint (see [CapabilityStatements](#capability-statements) in Section XX.4.1.3). An actor that sends
+notifications only sends HTTP requests to that endpoint. The Receiver uses the FHIR resources of a
+notification only to process it: it does not need to store them or make them available for later
+queries.
 
 <a name="radiotherapy-treatment-concepts"> </a>
 
@@ -357,6 +359,8 @@ event occurs and sends it to the Receiver using the `$process-message` operation
 
 - The body of the request is the message Bundle itself. No response message is returned, so the
   `async` and `response-url` parameters of `$process-message` are not used.
+- The Sender and the Receiver **SHALL** support the JSON format (`application/fhir+json`). They **MAY**
+  also support the XML format (`application/fhir+xml`), if both systems are configured to use it.
 - The Receiver accepts the message and processes it according to its event code and internal business
   rules. The framework sets no expectations beyond the HTTP response.
 - The message contains the data relevant to the triggering event, not necessarily all the data the
@@ -427,6 +431,22 @@ Sender fails before it can resend them, is not yet defined. For the first phase 
 reconciliation between the ROIS and the TMS is proposed. See open issue
 [SMRT_014](issues.html#SMRT_014).
 </div>
+
+<a name="capability-statements"> </a>
+
+###### CapabilityStatements
+
+The requirements for the Sender and the Receiver of SMRT notifications are summarized in the
+requirements CapabilityStatements for the [ROIS](CapabilityStatement-IHE.SMRT.RadiationOncologyInformationSystem.html) and the
+[TMS](CapabilityStatement-IHE.SMRT.TreatmentManagementSystem.html). They contain only the `$process-message` operation and
+the profiles of the notifications, without RESTful interactions on resources.
+
+A Receiver **SHOULD** publish a CapabilityStatement at `GET [base]/metadata` that describes its
+`$process-message` endpoint and declares the period in `messaging.reliableCache` (see Message
+Identity and Duplicates). This CapabilityStatement can be a static document. ITI TF-2:
+[Appendix Z.3](https://profiles.ihe.net/ITI/TF/Volume2/ch-Z.html#z.3-capabilitystatement-resource)
+requires actors that provide HTTP server functionality to publish a CapabilityStatement; SMRT
+recommends it instead, so that a Receiver can implement only the `$process-message` operation.
 
 #### XX.4.2 Use Cases
 
