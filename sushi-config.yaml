@@ -34,6 +34,12 @@ dependencies:
     id: iheitibasicaudit
     uri: https://profiles.ihe.net/ITI/BALP/ImplementationGuide/ihe.iti.balp
     version: 1.1.x
+  # Current DICOM terminology (DCM code system and CID value sets); without it, the validator uses
+  # the DCM code system of 2015 included in the FHIR R4 core package
+  fhir.dicom:
+    id: DICOM
+    uri: http://fhir.org/packages/fhir.dicom/ImplementationGuide/fhir.dicom
+    version: 2025.3.20250714
 
 
 parameters:  # see https://confluence.hl7.org/display/FHIR/Implementation+Guide+Parameters
