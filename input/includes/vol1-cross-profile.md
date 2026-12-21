@@ -1,6 +1,6 @@
 <a name="other-grouping"> </a>
 
-## XX.6 ToDo Cross-Profile Considerations
+### XX.6 ToDo Cross-Profile Considerations
 
 This section is informative, not normative. It is intended to put
 this profile in context with other profiles. Any required groupings

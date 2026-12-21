@@ -1,6 +1,6 @@
 <a name="required-groupings"> </a>
 
-## XX.3 SMRT Required Actor Groupings
+### XX.3 SMRT Required Actor Groupings
 
 <div markdown="1" class="stu-note">
 Whether the ROIS, the TMS, and the OST are required to be grouped with the Time Client of the IHE ITI
