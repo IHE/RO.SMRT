@@ -259,6 +259,7 @@ General rules:
 - Preserve required IHE transaction page names where the template or publication process depends on them.
 - Give diagrams and images descriptive names rather than generic names such as `image1.png`.
 - Keep diagram source files alongside, or clearly associated with, their rendered outputs.
+- Apply the IHE-RO PlantUML theme with `!include themes/puml-theme-ihe-ro.iuml` after `@startuml`. Do not use `!theme ihe-ro from ./themes`: the IG Publisher renders PlantUML in its sandbox mode, which cannot read theme files, so the diagram would not be rendered. The Publisher resolves `!include` itself for files in `input/images-source`. Give files that are only included the extension `.iuml`, because the Publisher renders every `.puml` and `.plantuml` file as a diagram.
 
 Examples:
 
