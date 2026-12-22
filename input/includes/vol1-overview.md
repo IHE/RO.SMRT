@@ -36,7 +36,9 @@ lightweight use of FHIR messaging only where no suitable interface exists:
 - **FHIR messaging** provides the notification channel for events that have no suitable HL7 V2 or
   DICOM equivalent, such as the completion of a treatment session. A notification contains
   references to the DICOM artifacts together with the context needed to process them, such as the
-  patient. See the [messaging framework](#messaging-framework) in Section XX.4.1.3.
+  patient. Small content that has no DICOM representation in SMRT, such as the patient's face photo
+  or a PDF report, is embedded in the notification. See the
+  [messaging framework](#messaging-framework) in Section XX.4.1.3.
 
 Ideally, the TMS would report treatment progress to the ROIS as FHIR resources, such as the
 radiotherapy treatment summaries of the IHE-RO
@@ -314,7 +316,9 @@ Every SMRT notification is a [FHIR message Bundle] (`Bundle.type` = `message`) w
   `ImagingStudy` resources that point to DICOM objects, or a `Provenance` resource that records an
   approval.
 - **Patient**: The patient the notification concerns, identified by the identifiers synchronized
-  through Patient Identity Management [ITI-30] and referenced by the focus resources.
+  through Patient Identity Management [ITI-30] and referenced by the focus resources. Only
+  [Send Patient Face Photo \[RO-SMRT-01\]](RO-SMRT-01.html) conveys the patient's face photo; the
+  Patient in other notifications **SHOULD NOT** contain `Patient.photo`.
 - **Supporting resources**: Other resources referenced by the focus resources that the Receiver needs
   to interpret the notification, for example the `Endpoint` resources from which DICOM objects can be
   retrieved.
@@ -370,9 +374,9 @@ event occurs and sends it to the Receiver using the `$process-message` operation
 ###### Message Identity and Duplicates
 
 Following [FHIR messaging], each message has a unique `MessageHeader.id`, preferably a UUID, and
-`Bundle.timestamp` records when the message was sent. SMRT notifications belong to the FHIR message
-category *Notification*: a Sender that resends a notification reuses its `MessageHeader.id` with a
-new `Bundle.id` (see [reliable delivery]).
+`Bundle.timestamp` records when the message was created. SMRT notifications belong to the FHIR
+message category *Notification*: a Sender that resends a notification reuses its `MessageHeader.id`
+and `Bundle.timestamp` with a new `Bundle.id` (see [reliable delivery]).
 
 The Receiver **SHOULD** recognize a resent notification by its `MessageHeader.id` and process each
 notification only once. It **SHOULD** keep the `MessageHeader.id` values of received notifications
@@ -478,8 +482,7 @@ point of management for the patient's entire treatment journey.
 Patient Registration:
 - When a patient is registered in the ROIS, the ROIS sends the patient demographics to the TMS.
 - The ROIS sends the patient encounter information to the TMS.
-- The ROIS sends the patient face photo to the TMS either by value in a FHIR message, or by reference
-in a FHIR message for subsequent retrieval from the ROIS.
+- The ROIS sends the patient face photo to the TMS, embedded in a FHIR message.
 - When a series of apppointments are scheduled for the treatment fractions in the ROIS, the ROIS
 sends all scheduled appointments to the TMS.
 - At any point during the workflow,

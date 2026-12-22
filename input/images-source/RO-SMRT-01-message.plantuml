@@ -1,0 +1,38 @@
+@startuml
+' !theme ihe-ro from ./themes
+!pragma layout smetana
+skinparam svgDimensionStyle true
+hide empty members
+hide circle
+hide stereotype
+skinparam ArrowColor Black
+skinparam packageStyle rectangle
+skinparam class {
+  BackgroundColor<<Required>> #4472C4
+  FontColor<<Required>> White
+  AttributeFontColor<<Required>> White
+  BorderColor<<Required>> #2F528F
+  BackgroundColor<<Optional>> White
+  BorderColor<<Optional>> #7F7F7F
+}
+
+package "Send Patient Face Photo Message Bundle (type: message)" {
+  class "MessageHeader" as MessageHeader <<Required>> [[StructureDefinition-patient-face-photo-notification-messageheader.html{Patient Face Photo Notification MessageHeader Profile}]] {
+    {field} event: notification-patient-face-photo
+  }
+  class "Patient" as Patient <<Required>> [[StructureDefinition-smrt-patient-face-photo.html{SMRT Patient Face Photo Profile}]] {
+    {field} identifier (1..*)
+    {field} photo: current face photo (0..1)
+  }
+  class "Organization" as Organization <<Optional>>
+}
+
+MessageHeader --> Patient : focus
+MessageHeader ..> Organization : sender
+
+legend right
+  <back:#4472C4><color:white> Required </color></back>
+  Optional
+endlegend
+
+@enduml

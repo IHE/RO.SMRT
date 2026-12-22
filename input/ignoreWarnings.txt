@@ -20,3 +20,8 @@ The definition for the element 'ImagingStudy.series.performer.function' binds to
 # By design: the Notifications Bundle Profile slices only the MessageHeader and Patient entries. The
 # focus and supporting resources are constrained through the transaction-specific MessageHeader profiles.
 This element does not match any known slice defined in the profile https://profiles.ihe.net/RO/SMRT/StructureDefinition/notifications-bundle%
+
+# By design: the SMRT Patient Face Photo Profile narrows Patient.photo.contentType to JPEG and PNG. The
+# FHIR R4 core binding to all BCP 13 media types cannot be expanded to check that the narrower binding is
+# a subset of it.
+Binding http://hl7.org/fhir/ValueSet/mimetypes|4.0.1 could not be expanded

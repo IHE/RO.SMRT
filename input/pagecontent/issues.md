@@ -113,7 +113,8 @@ and approved. Changes to reported planning artifacts are not addressed.
 ##### SMRT_006: Notifications for Patients the Receiver Cannot Identify
 
 [GitHub issue \#30](https://github.com/IHE/RO.SMRT/issues/30). Affects: the Expected
-Actions of [RO-SMRT-02](RO-SMRT-02.html) and [RO-SMRT-06](RO-SMRT-06.html), and the
+Actions of [RO-SMRT-01](RO-SMRT-01.html), [RO-SMRT-02](RO-SMRT-02.html), and
+[RO-SMRT-06](RO-SMRT-06.html), and the
 [messaging framework](volume-1.html#messaging-framework) in Volume 1 Section XX.4.1.3.
 
 **Question:** How does the Receiver of a notification respond and proceed when it cannot identify the
@@ -232,6 +233,33 @@ sessions, and the Receiver of a notification uses the dates in notifications and
 determine the sequence of events. The CT Profile synchronizes system clocks using NTP with a median
 error of less than 1 second, and it is already required for actors grouped with the ATNA Secure Node
 or Secure Application.
+
+<a name="SMRT_016"> </a>
+
+##### SMRT_016: Patient Face Photo Through a RESTful Patient Update
+
+[GitHub issue \#46](https://github.com/IHE/RO.SMRT/issues/46). Affects:
+[Send Patient Face Photo \[RO-SMRT-01\]](RO-SMRT-01.html),
+[Actor Options](volume-1.html#actor-options) in Volume 1 Section XX.2, and the statement that SMRT
+does not require a FHIR server in [Use of HL7 V2, DICOM, and FHIR](volume-1.html#hybrid-approach) in
+Volume 1 Section XX.4.1.
+
+**Question:** Should SMRT define an option in which the ROIS conveys the patient's face photo by
+updating the Patient resource on a TMS that already provides a RESTful FHIR API, instead of or in
+addition to the [RO-SMRT-01] message? If so:
+
+- Is the option an alternative to the message or an addition to it? If the ROIS and the TMS could
+  each choose one mechanism, a ROIS that supports only the message could not convey the face photo
+  to a TMS that supports only the RESTful update.
+- Which interaction is used? An `update` of the complete Patient resource would overwrite the patient
+  data synchronized through Patient Identity Management [ITI-30], whereas a `patch` can be limited to
+  `Patient.photo`. Because the ROIS does not know the logical id of the Patient resource on the TMS,
+  a conditional update or patch based on the patient identifier would be needed.
+- Which authorization and audit requirements apply when the ROIS writes to the FHIR server of the TMS?
+
+**Current position:** The ROIS sends the face photo embedded in the [RO-SMRT-01] message, which every
+TMS supports. A RESTful update would apply only to a TMS that already provides a FHIR server,
+consistent with the statement that SMRT does not require one.
 
 <a name="closed-issues"> </a>
 

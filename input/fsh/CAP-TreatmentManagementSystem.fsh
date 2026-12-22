@@ -5,16 +5,16 @@ Usage: #definition
 * description = """
 Requirements CapabilityStatement for the Treatment Management System (TMS) actor of the Shared Management of Radiation Treatments (SMRT) Profile.
 
-The TMS acts as the Sender of SMRT notifications. It sends the notifications to the configured `$process-message` endpoint of the ROIS and does not need to support RESTful interactions on resources, such as `read`, `search`, `create`, or `update`.
+The TMS acts as the Sender of the SMRT notifications it sends to the configured `$process-message` endpoint of the ROIS, and as the Receiver of the SMRT notifications it receives from the ROIS, for which it provides an HTTP endpoint for the FHIR `$process-message` operation. It does not need to support RESTful interactions on resources, such as `read`, `search`, `create`, or `update`.
 
-This version covers Report Planning Artifacts Ready [RO-SMRT-02] and Report Delivery Artifacts Ready [RO-SMRT-06].
+This version covers Send Patient Face Photo [RO-SMRT-01], Report Planning Artifacts Ready [RO-SMRT-02], and Report Delivery Artifacts Ready [RO-SMRT-06].
 """
 * url = "https://profiles.ihe.net/RO/SMRT/CapabilityStatement/IHE.SMRT.TreatmentManagementSystem"
 * name = "IHE_SMRT_TreatmentManagementSystem"
 * title = "SMRT Treatment Management System (TMS)"
 * status = #active
 * experimental = false
-* date = "2026-12-21"
+* date = "2026-12-22"
 * kind = #requirements
 * fhirVersion = #4.0.1
 * format[+] = #application/fhir+json
@@ -23,7 +23,7 @@ This version covers Report Planning Artifacts Ready [RO-SMRT-02] and Report Deli
 * format[+] = #application/fhir+xml
 * format[=].extension[+].url = $expectation
 * format[=].extension[=].valueCode = #MAY
-* rest
+* rest[+]
   * mode = #client
   * documentation = """
 The TMS, as the Sender of SMRT notifications:
@@ -77,4 +77,42 @@ The TMS **SHALL** send SMRT notifications with the `$process-message` operation.
 
 - `notification-planning-artifacts-ready`: [Report Planning Artifacts Ready \\[RO-SMRT-02\\]](RO-SMRT-02.html)
 - `notification-delivery-artifacts-ready`: [Report Delivery Artifacts Ready \\[RO-SMRT-06\\]](RO-SMRT-06.html)
+"""
+* rest[+]
+  * mode = #server
+  * documentation = """
+The TMS, as the Receiver of SMRT notifications:
+
+1. **SHALL** support the `$process-message` operation for the notifications of [RO-SMRT-01](RO-SMRT-01.html), as described in the [messaging framework](volume-1.html#messaging-framework) (Volume 1 Section XX.4.1.3).
+1. **SHALL** support the JSON format.
+1. **SHOULD** publish a CapabilityStatement at `GET [base]/metadata`, which can be a static document.
+1. Does not need to support RESTful interactions on the resources contained in the notifications.
+"""
+  * security
+    * description = "See the [SMRT Security Considerations](volume-1.html#security-considerations). Recommend [ATNA](https://profiles.ihe.net/ITI/TF/Volume1/ch-9.html); encouraged [IHE IUA](https://profiles.ihe.net/ITI/IUA/index.html)."
+  * resource[+]
+    * type = #Bundle
+    * supportedProfile[+] = Canonical(NotificationsBundle)
+    * documentation = "Message Bundles received with the `$process-message` operation."
+  * resource[+]
+    * type = #MessageHeader
+    * supportedProfile[+] = Canonical(PatientFacePhotoNotificationMessageHeader)
+    * documentation = "MessageHeader of the received notifications. The event code determines how the notification is processed."
+  * resource[+]
+    * type = #Patient
+    * supportedProfile[+] = Canonical(SMRTPatientFacePhoto)
+    * documentation = "Patient that a received notification concerns, with the current face photo of the patient, if any."
+  * operation[+]
+    * extension[+].url = $expectation
+    * extension[=].valueCode = #SHALL
+    * name = "process-message"
+    * definition = "http://hl7.org/fhir/OperationDefinition/MessageHeader-process-message"
+    * documentation = """
+The TMS **SHALL** accept SMRT notifications with the `$process-message` operation and respond as described in the [messaging framework](volume-1.html#messaging-framework). Supported notification events:
+
+- `notification-patient-face-photo`: [Send Patient Face Photo \\[RO-SMRT-01\\]](RO-SMRT-01.html)
+"""
+* messaging
+  * documentation = """
+The TMS **SHOULD** recognize resent notifications by their `MessageHeader.id`, and **SHOULD** declare the period during which it keeps received `MessageHeader.id` values in `messaging.reliableCache` of the CapabilityStatement that it publishes. See Message Identity and Duplicates in the [messaging framework](volume-1.html#messaging-framework).
 """
