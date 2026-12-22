@@ -173,10 +173,10 @@ For more details see [RAD TF-2](https://www.ihe.net/uploadedFiles/Documents/Radi
 
 Standard: FHIR
 
-This transaction is used by the ROIS to provide the patient's face photo to the TMS. The photo
-supports patient identification and verification activities during treatment delivery. The
-photo may be conveyed directly within the transaction or by reference for subsequent
-retrieval.
+This transaction is used by the ROIS to provide the patient's current face photo to the TMS, or to
+inform the TMS that the face photo has been removed. The photo supports patient identification and
+verification activities during treatment delivery. The photo is embedded in the FHIR message, so the
+TMS does not need to retrieve it separately.
 
 For more details see the detailed [transaction description](RO-SMRT-01.html).
 

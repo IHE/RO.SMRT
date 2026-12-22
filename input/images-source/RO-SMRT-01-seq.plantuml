@@ -3,13 +3,15 @@
 
 skinparam svgDimensionStyle true
 hide footbox
-
-participant "ROIS" as Sender
-participant "TMS" as Receiver
+participant "Sender\n(ROIS)" as Sender
+participant "Receiver\n(TMS)" as Receiver
 activate Sender
+note over Sender : A face photo of the patient\nis recorded, replaced, or removed
+Sender -> Sender : Create Send Patient\nFace Photo message
+Sender -> Receiver : Send Patient Face Photo Message\n$process-message (message Bundle)
 activate Receiver
-Sender -> Receiver : Send Patient Face Photo
-Receiver --> Sender : Response
+Receiver --> Sender : HTTP response
 deactivate Sender
+Receiver -> Receiver : Replace or remove the\nface photo of the patient
 deactivate Receiver
 @enduml

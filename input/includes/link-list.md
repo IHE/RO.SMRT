@@ -12,6 +12,8 @@
 [Notifications Bundle Profile]: StructureDefinition-notifications-bundle.html
 [Report Planning Artifacts Ready MessageHeader Profile]: StructureDefinition-planning-artifacts-notification-messageheader.html
 [Report Delivery Artifacts Ready MessageHeader Profile]: StructureDefinition-delivery-artifacts-notification-messageheader.html
+[Patient Face Photo Notification MessageHeader Profile]: StructureDefinition-patient-face-photo-notification-messageheader.html
+[SMRT Patient Face Photo Profile]: StructureDefinition-smrt-patient-face-photo.html
 [Downloads]: downloads.html "Downloads Page"
 [Dynamic Registration for SMART Apps]: http://www.udap.org/udap-dynamic-client-registration.html
 [ElementDefinition.mustSupport]: {{site.data.fhir.path}}elementdefinition-definitions.html#ElementDefinition.mustSupport
