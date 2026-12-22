@@ -1,5 +1,5 @@
 @startuml
-' !theme ihe-ro from ./themes
+!include themes/puml-theme-ihe-ro.iuml
 ' with below line the SVG is not scaled/zoomed to fit the outer frame
 skinparam svgDimensionStyle true
 'skinparam linetype ortho

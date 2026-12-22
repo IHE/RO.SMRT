@@ -10,6 +10,9 @@ source: https://www.ihe.net/
 inspiration: IHE International corporate branding
 '/
 
+' Include this file with !include themes/puml-theme-ihe-ro.iuml rather than !theme:
+' the IG Publisher renders PlantUML in sandbox mode, which cannot read theme files.
+
 !$THEME = "ihe-ro"
 
 '' IHE International Color Palette
@@ -43,7 +46,7 @@ inspiration: IHE International corporate branding
 <style>
 
 root {
-  FontName Liberation Mono
+  FontName SansSerif
   FontSize 12
   FontColor $GRAY_80
   BackgroundColor $WHITE
@@ -66,7 +69,7 @@ sequenceDiagram {
     BackgroundColor $IHE_PURPLE_10
     LineColor $IHE_PURPLE_80
     LineThickness 1
-    FontName Liberation Sans
+    FontName SansSerif
     FontColor $IHE_PURPLE_80
     FontStyle normal
     FontSize 12

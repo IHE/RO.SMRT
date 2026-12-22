@@ -1,5 +1,5 @@
 @startuml
-' !theme ihe-ro from ./themes
+!include themes/puml-theme-ihe-ro.iuml
 !pragma layout smetana
 skinparam svgDimensionStyle true
 hide empty members
